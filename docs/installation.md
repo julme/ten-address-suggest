@@ -1,12 +1,12 @@
 # Installing ten-address-suggest
 
-Start on a test store with an HTTPS checkout. Version 0.1.1 requires WordPress 6.7+, WooCommerce 10.3+ and PHP 7.4+. You will need access to install WordPress plugins, manage WooCommerce settings and configure the Google Cloud project that will pay for lookups. [Version notes](releases/v0.1.1.md)
+Start on a test store with an HTTPS checkout. Version 0.1.2 requires WordPress 6.7+, WooCommerce 10.3+ and PHP 7.4+. You will need access to install WordPress plugins, manage WooCommerce settings and configure the Google Cloud project that will pay for lookups. [Version notes](releases/v0.1.2.md)
 
 ## 1. Install the WordPress ZIP
 
 1. Activate WooCommerce on the store.
-2. Download [ten-address-suggest-0.1.1.zip](../dist/ten-address-suggest-0.1.1.zip?raw=1) from the repository or the pre-release assets. [SHA-256 checksum](../dist/ten-address-suggest-0.1.1.zip.sha256)
-3. In the WordPress dashboard, go to **Plugins → Add Plugin → Upload Plugin**. Choose the ZIP and click **Install Now**. Activate the plugin for a new installation or confirm replacement to update 0.1.0. In the plugins list, check that **ten-address-suggest** is active at version **0.1.1**. [WordPress plugin installation](https://wordpress.org/documentation/article/manage-plugins/)
+2. Download [ten-address-suggest-0.1.2.zip](../dist/ten-address-suggest-0.1.2.zip?raw=1) from the repository or the pre-release assets. [SHA-256 checksum](../dist/ten-address-suggest-0.1.2.zip.sha256)
+3. In the WordPress dashboard, go to **Plugins → Add Plugin → Upload Plugin**. Choose the ZIP and click **Install Now**. Activate the plugin for a new installation or confirm replacement to update an earlier version. In the plugins list, check that **ten-address-suggest** is active at version **0.1.2**. [WordPress plugin installation](https://wordpress.org/documentation/article/manage-plugins/)
 
 ## 2. Create the Google server key
 
