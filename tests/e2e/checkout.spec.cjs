@@ -71,7 +71,29 @@ async function suggest(page, type, query, expected) {
     await expect(option).toHaveCount(1);
     await expect(option).toContainText(expected.address_1);
     await expect(page.getByText('Google Maps', { exact: true })).toBeVisible();
-    await option.click();
+    if (!classic && type === 'billing') {
+        // Wait for Blocks to finish recalculating the cart after a cross-border selection.
+        // The form already shows the new values while the Store API update is pending.
+        const [updated] = await Promise.all([
+            page.waitForResponse(response => {
+                if (!/\/wc\/store\/v1\/(batch|cart\/update-customer)(?:\?|$)/.test(response.url())) return false;
+                const request = response.request();
+                if (request.method() !== 'POST') return false;
+                const data = request.postDataJSON();
+                const updates = data.requests ? data.requests.map(item => item.body) : [data];
+                return updates.some(body => body?.billing_address?.postcode === expected.postcode);
+            }, { timeout: 15000 }),
+            option.click(),
+        ]);
+        expect(updated.ok()).toBe(true);
+        const cart = await updated.json();
+        const results = cart.responses ? cart.responses.map(item => item.body) : [cart];
+        expect(results).toContainEqual(expect.objectContaining({
+            billing_address: expect.objectContaining({ country: expected.country, postcode: expected.postcode }),
+        }));
+    } else {
+        await option.click();
+    }
     for (const [name, value] of Object.entries(expected)) {
         await expect(field(page, type, name)).toHaveValue(value);
     }
