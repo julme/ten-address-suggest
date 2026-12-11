@@ -7,6 +7,7 @@ const path = require('node:path');
 const origin = 'http://127.0.0.1:8080';
 const classic = process.env.CHECKOUT_TYPE === 'classic';
 const routePattern = /\/ten-address-suggest\/v1\/(search|select)(?:\?|$)/;
+const selectionPattern = /\/ten-address-suggest\/v1\/select(?:\?|$)/;
 const fixtureKey = 'synthetic-only-checkout-key';
 const shipping = { country: 'FR', address_1: '10 Rue Exemple', address_2: 'Unit A', city: 'Paris', postcode: '75001' };
 const billing = { country: 'US', address_1: '20 Fifth Avenue', address_2: 'Unit B', city: 'New York', postcode: '10001', state: 'NY' };
@@ -59,8 +60,7 @@ async function prepareAddress(page, type, address) {
     await field(page, type, 'address_2').fill(address.address_2);
 }
 
-async function suggest(page, type, query, expected) {
-    await prepareAddress(page, type, expected);
+async function suggestion(page, type, query, expected) {
     // Blocks reattaches the street input at the third character to disable browser autofill.
     const street = field(page, type, 'address_1');
     await street.pressSequentially(query, { delay: 32 });
@@ -71,6 +71,12 @@ async function suggest(page, type, query, expected) {
     await expect(option).toHaveCount(1);
     await expect(option).toContainText(expected.address_1);
     await expect(page.getByText('Google Maps', { exact: true })).toBeVisible();
+    return option;
+}
+
+async function suggest(page, type, query, expected) {
+    await prepareAddress(page, type, expected);
+    const option = await suggestion(page, type, query, expected);
     if (!classic && type === 'billing') {
         // Wait for Blocks to finish recalculating the cart after a cross-border selection.
         // The form already shows the new values while the Store API update is pending.
@@ -139,11 +145,14 @@ const checkout = test.extend({
             }
         });
         await openCheckout(page);
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
         await use(calls);
         const server = events().slice(start);
         const browser = calls.map(({ action, type, country }) => ({ action, type, country }));
         writeFileSync(testInfo.outputPath('lookup-traffic.json'), JSON.stringify({ browser, server, violations }, null, 2));
         expect(violations).toEqual([]);
+        expect(errors).toEqual([]);
         expect(server).toEqual(calls.map(call => call.action));
     },
 });
@@ -205,4 +214,59 @@ checkout('allows a manual order after empty results, invalid key, quota and time
     }
     await submit(page, { shipping: manual, billing: invoice });
     expect(lookups.map(call => call.action)).toEqual(Array(4).fill('search'));
+});
+
+checkout('preserves manual addresses after failed details by click and Enter', async ({ page, lookups }) => {
+    const manual = { ...shipping, address_1: 'Detail Road', city: 'Lyon', postcode: '69001' };
+    const invoice = { ...manual, address_2: 'Unit C', city: 'Lille', postcode: '59000' };
+    for (const [type, address] of [['shipping', manual], ['billing', invoice]]) {
+        await prepareAddress(page, type, address);
+        await field(page, type, 'city').fill(address.city);
+        await field(page, type, 'postcode').fill(address.postcode);
+        const option = await suggestion(page, type, address.address_1, shipping);
+        const input = field(page, type, 'address_1');
+        const reply = page.waitForResponse(selectionPattern);
+        if (type === 'shipping') {
+            await option.click();
+        } else {
+            await input.press('ArrowDown');
+            await input.press('Enter');
+        }
+        const response = await reply;
+        expect(response.status()).toBe(503);
+        expect(await response.text()).not.toContain(fixtureKey);
+        await expect(page.locator('.suggestions-list:visible')).toHaveCount(0);
+        await expect(input).toBeEditable();
+        for (const [name, value] of Object.entries(address)) {
+            await expect(field(page, type, name)).toHaveValue(value);
+        }
+    }
+    await submit(page, { shipping: manual, billing: invoice });
+    expect(lookups.map(call => [call.action, call.type])).toEqual([
+        ['search', 'shipping'], ['select', 'shipping'],
+        ['search', 'billing'], ['select', 'billing'],
+    ]);
+});
+
+checkout('ignores selected details when the country changes in flight', async ({ page, lookups }) => {
+    await prepareAddress(page, 'shipping', shipping);
+    const option = await suggestion(page, 'shipping', '10 Rue', shipping);
+    const country = field(page, 'shipping', 'country');
+    await page.route(selectionPattern, async route => {
+        const response = await route.fetch();
+        await country.selectOption('US', { force: true });
+        await route.fulfill({ response });
+    }, { times: 1 });
+    const [reply] = await Promise.all([page.waitForResponse(selectionPattern), option.click()]);
+    expect(reply.ok()).toBe(true);
+    expect(await reply.json()).toMatchObject({ country: 'FR', address_1: shipping.address_1 });
+    await expect(page.locator('.suggestions-list:visible')).toHaveCount(0);
+    await expect(country).toHaveValue('US');
+    const street = field(page, 'shipping', 'address_1');
+    await expect(street).toHaveValue('10 Rue');
+    await expect(street).toBeEditable();
+    await expect(field(page, 'shipping', 'address_2')).toHaveValue(shipping.address_2);
+    await expect(field(page, 'shipping', 'city')).toHaveValue('');
+    await expect(field(page, 'shipping', 'postcode')).toHaveValue('');
+    expect(lookups.map(call => [call.action, call.country])).toEqual([['search', 'FR'], ['select', 'FR']]);
 });

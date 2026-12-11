@@ -41,12 +41,15 @@ add_filter( 'pre_http_request', function ( $pre, $args, $url ) {
         } elseif ( 'Empty Road' !== $query ) {
             $label = 'fr' === $country ? '10 Rue Exemple, Paris' : '20 Fifth Avenue, New York';
             $body['suggestions'][] = array( 'placePrediction' => array(
-                'placeId' => $country,
+                'placeId' => 'Detail Road' === $query ? 'detail_timeout' : $country,
                 'text'    => array( 'text' => $label ),
             ) );
         }
-    } elseif ( 'GET' === $args['method'] && in_array( $path, array( '/v1/places/fr', '/v1/places/us' ), true ) ) {
+    } elseif ( 'GET' === $args['method'] && in_array( $path, array( '/v1/places/fr', '/v1/places/us', '/v1/places/detail_timeout' ), true ) ) {
         file_put_contents( $log, 'select' . PHP_EOL, FILE_APPEND | LOCK_EX );
+        if ( '/v1/places/detail_timeout' === $path ) {
+            return new WP_Error( 'fixture_timeout', 'Synthetic detail timeout.' );
+        }
         $fields = '/v1/places/fr' === $path
             ? array( 'country' => 'FR', 'street_number' => '10', 'route' => 'Rue Exemple', 'locality' => 'Paris', 'postal_code' => '75001' )
             : array( 'country' => 'US', 'street_number' => '20', 'route' => 'Fifth Avenue', 'locality' => 'New York', 'postal_code' => '10001', 'administrative_area_level_1' => 'NY' );

@@ -91,21 +91,26 @@
 			}
 		},
 		async select(id) {
+			// Blocks merges the result and calls Object.keys on it. Classic clears fields
+			// for an empty object, so it needs null. Capture the form before it can change.
+			const blocks = registry.isBlocksContext?.() || types.some(type => document.getElementById(type + '-address_1'));
+			const noChange = blocks ? {} : null;
 			const choice = choices.get(id);
-			if (!choice) return null;
+			if (!choice) return noChange;
 			const { type, country, session, sequence, query, row } = choice;
-			if (sessions.get(type) !== session || session.sequence !== sequence || !current(type, country, query)) return null;
+			const fresh = () => sessions.get(type) === session && session.sequence === sequence && current(type, country, query);
+			if (!fresh()) return noChange;
 			choices.delete(id);
 			try {
 				const address = await post(config.selectUrl, {
 					id: row.id, proof: row.proof, expires: row.expires, type, country, token: session.token
 				});
-				if (sessions.get(type) !== session || session.sequence !== sequence || !current(type, country, query)) return null;
+				if (!address || !fresh()) return noChange;
 				const unit = field(type, 'address_2')?.value;
 				if (unit) address.address_2 = unit;
 				return address;
 			} catch {
-				return null;
+				return noChange;
 			} finally {
 				if (sessions.get(type) === session && session.sequence === sequence) clear(type);
 			}
