@@ -1,0 +1,163 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: Check and package
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      versions:
+        description: Stable WooCommerce and WooPayments tags selected by the watcher
+        type: string
+        default: '{}'
+    outputs:
+      candidate_id:
+        description: Immutable artifact containing the ZIP and checksum tested by every checkout
+        value: ${{ jobs.installer.outputs.candidate_id }}
+      sha256:
+        description: SHA-256 of the tested installer
+        value: ${{ jobs.installer.outputs.sha256 }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.versions.outputs.matrix }}
+      candidate_id: ${{ steps.candidate.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check sources, standalone tests and translations
+        run: |
+          find . -name '*.php' -print0 | xargs -0 -n 1 php -l
+          node --check assets/provider.js
+          node --check tests/e2e/checkout.spec.cjs
+          node --test tests/provider.test.cjs
+          php tests/address-mapping.php
+          python3 -B tests/test_wordpress_org.py
+          if ! command -v msgfmt >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends gettext
+          fi
+          msgfmt --check -o "$RUNNER_TEMP/fr.mo" languages/ten-address-suggest-fr_FR.po
+          cmp "$RUNNER_TEMP/fr.mo" languages/ten-address-suggest-fr_FR.mo
+      - id: versions
+        name: Pin release versions and upstream ZIP digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_VERSIONS: ${{ inputs.versions }}
+        run: python3 tools/upstream.py matrix
+      - name: Assemble and verify the installer
+        shell: bash
+        run: |
+          args=()
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            args=(--tag "$GITHUB_REF_NAME")
+          fi
+          python3 tools/package.py "$RUNNER_TEMP/candidate" "${args[@]}"
+      - id: candidate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unverified-candidate
+          path: ${{ runner.temp }}/candidate/
+          retention-days: 1
+          if-no-files-found: error
+          overwrite: true
+
+  checkout:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    name: WC ${{ matrix.wc }} / WooPayments ${{ matrix.payments }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.build.outputs.matrix) }}
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: checkout_test
+          MYSQL_USER: checkout
+          MYSQL_PASSWORD: checkout
+          MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s --health-timeout=5s --health-retries=24
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.candidate_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/candidate
+      - name: Test the installed ZIP in classic and block checkout
+        env:
+          MYSQL_PORT: ${{ job.services.mysql.ports[3306] }}
+          WP_VERSION: ${{ matrix.wp }}
+          WC_VERSION: ${{ matrix.wc }}
+          WC_DIGEST: ${{ matrix.wc_digest }}
+          PAYMENTS_VERSION: ${{ matrix.payments }}
+          PAYMENTS_DIGEST: ${{ matrix.payments_digest }}
+        run: bash tests/e2e/run.sh
+      - name: Keep checkout reports and failure traces
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: checkout-${{ matrix.wc }}-payments-${{ matrix.payments }}
+          path: ${{ runner.temp }}/reports/
+          retention-days: 7
+          overwrite: true
+
+  installer:
+    needs: [build, checkout]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      candidate_id: ${{ needs.build.outputs.candidate_id }}
+      sha256: ${{ steps.files.outputs.sha256 }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.candidate_id }}
+          merge-multiple: true
+          path: candidate
+      - id: files
+        name: Verify the tested bytes
+        working-directory: candidate
+        run: |
+          sha256sum --check ./*.zip.sha256
+          echo "installer=$(basename ./*.zip)" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(sha256sum ./*.zip | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - id: zip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.files.outputs.installer }}
+          path: candidate/*.zip
+          archive: false
+          if-no-files-found: error
+          overwrite: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.files.outputs.installer }}.sha256
+          path: candidate/*.zip.sha256
+          archive: false
+          if-no-files-found: error
+          overwrite: true
+      - name: Link the tested WordPress installer
+        env:
+          ZIP_URL: ${{ steps.zip.outputs.artifact-url }}
+        run: |
+          echo "[Download the tested installer]($ZIP_URL)" >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/    /' candidate/*.zip.sha256 >> "$GITHUB_STEP_SUMMARY"

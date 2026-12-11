@@ -16,6 +16,29 @@ The declared minimums are WordPress 6.7, WooCommerce 10.3 and PHP 7.4. Use an HT
 
 The installation guide covers key restrictions, the first checkout test, troubleshooting and how to turn suggestions off. [Installation guide](docs/installation.md)
 
+## Test and package a checkout build
+
+From a clean checkout, run the standalone checks and build the installer with PHP, Node.js, Python 3 and Git with `archive --mtime` support.
+
+```sh
+php tests/address-mapping.php
+node --test tests/provider.test.cjs
+python3 -B tests/test_wordpress_org.py -v
+python3 tools/package.py build
+```
+
+The packager reads the ten distribution files from `HEAD`, compares them with the working tree and writes a versioned WordPress ZIP and its SHA-256 file. Use `--tag v0.1.0` to require a specific version. Commit changes to the distribution files before packaging. Use a fresh output directory for a different build of the same version. The compressed 0.1.0 author update has its own source revision and reproduction instructions. [Release reproduction instructions](docs/releases/v0.1.0.md#recreate-the-installer)
+
+**Check and package** runs on pull requests, pushes to `main`, `v*` tags and manual runs. It checks PHP and JavaScript, recompiles the French catalog and builds one candidate. Four disposable jobs install the candidate on WordPress 6.7.12 with WooCommerce 10.3.0 and on current stable WordPress and WooCommerce, each with WooPayments absent and active. Every job verifies the ZIP checksum and the upstream plugin digests.
+
+The jobs exercise the REST endpoints with WP-CLI and run Chrome against the Checkout block and classic shortcode. Google responses come from a test-only WordPress HTTP filter. Playwright checks separate billing and shipping sessions, country changes, attribution, request counts and manual entry. It reads back both addresses from submitted cash-on-delivery orders. The jobs retain version lists, test output, request counts and failure traces for seven days. The final job offers the tested ZIP and checksum after all four jobs pass. Live Google service and connected WooPayments account checks require separate store acceptance. [Check workflow](.github/workflows/checks.yml) · [Checkout tests](tests/e2e/)
+
+**Review upstream releases** checks GitHub’s current stable release for WooCommerce and WooPayments daily at 06:17 UTC and on manual runs from the default branch. For each newly detected version it compares the tag with the reviewed commit, saves the changed paths, focused diff and provider references, runs the checks and opens a review issue with the result. Closed issues count as reported. Use **Check and package** to retest the same versions. Update the reviewed commits in `tools/upstream.py` only after documenting the disposition of the relevant changes. [Review workflow](.github/workflows/upstream.yml) · [Reviewed sources](NOTICE.md)
+
+## Publish a stable release to WordPress.org
+
+The [WordPress.org workflow](.github/workflows/wordpress-org.yml) is prepared for use after directory approval and SVN access. Publishing a stable GitHub release tagged `vX.Y.Z` runs the four checkout configurations on that release. A successful run stages the exact tested files in SVN, creates a new version tag and checks the public directory. The pre-release `v0.1.0` is excluded. The [release guide](docs/wordpress-org.md) covers the protected environment, offline rehearsal, confirmation emails and delayed directory updates.
+
 ## How it works
 
 - The extension uses WooCommerce’s native address provider interface for the Checkout block and the classic checkout shortcode. Billing and shipping have separate search sessions.

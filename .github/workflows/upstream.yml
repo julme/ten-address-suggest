@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: Review upstream releases
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-review
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      pending: ${{ steps.watch.outputs.pending }}
+      versions: ${{ steps.watch.outputs.versions }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: watch
+        name: Compare new stable releases with reviewed commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/upstream.py watch "$RUNNER_TEMP/upstream"
+      - if: steps.watch.outputs.pending != '[]'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: upstream-review
+          path: ${{ runner.temp }}/upstream/*.txt
+          if-no-files-found: error
+          overwrite: true
+
+  checks:
+    needs: discover
+    if: needs.discover.outputs.pending != '[]'
+    uses: ./.github/workflows/checks.yml
+    with:
+      versions: ${{ needs.discover.outputs.versions }}
+
+  issues:
+    needs: [discover, checks]
+    if: >-
+      always() && !cancelled() && needs.discover.result == 'success' &&
+      needs.discover.outputs.pending != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Report each new version once, including failed checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEWS: ${{ needs.discover.outputs.pending }}
+          CHECK_RESULT: ${{ needs.checks.result }}
+        run: python3 tools/upstream.py notify
