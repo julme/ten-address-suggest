@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SLUG = "ten-address-suggest"
 FILES = (
     "LICENSE",
-    "NOTICE.md",
+    "licenses/NOTICE.md",
     "assets/provider.js",
     "includes/places.php",
     "includes/settings.php",

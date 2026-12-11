@@ -2,13 +2,14 @@
 /**
  * Plugin Name: ten-address-suggest
  * Description: Google Places address suggestions for the WooCommerce checkout.
- * Version: 0.1.1
+ * Version: 0.1.2
  * Author: Julien Menichini
  * Author URI: https://profiles.wordpress.org/julme/
  * Requires at least: 6.7
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * WC requires at least: 10.3
+ * WC tested up to: 11.3
  * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: ten-address-suggest
@@ -21,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 
 const ID = 'ten-address-suggest';
 const KEY_OPTION = 'ten_address_suggest_google_key';
-const VERSION = '0.1.1';
+const VERSION = '0.1.2';
 
 function configured() {
 	return '' !== (string) get_option( KEY_OPTION, '' );
@@ -31,9 +32,10 @@ function enabled() {
 	return configured() && 'yes' === get_option( 'woocommerce_address_autocomplete_enabled', 'no' );
 }
 
-add_action( 'init', function () {
-	load_plugin_textdomain( ID, false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-}, 0 );
+// WordPress 6.8+ registers the Domain Path header automatically for on-demand loading.
+if ( version_compare( $GLOBALS['wp_version'], '6.8', '<' ) ) {
+	$GLOBALS['wp_textdomain_registry']->set_custom_path( ID, __DIR__ . '/languages' );
+}
 
 add_action( 'plugins_loaded', function () {
 	if ( ! defined( 'WC_VERSION' ) || version_compare( WC_VERSION, '10.3', '<' ) ) {

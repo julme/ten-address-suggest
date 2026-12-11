@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: ten-address-suggest 0.1.1\n"
-"POT-Creation-Date: 2026-12-11 00:00+0100\n"
-"PO-Revision-Date: 2026-12-11 00:00+0100\n"
+"Project-Id-Version: ten-address-suggest 0.1.2\n"
+"POT-Creation-Date: 2026-12-12 00:00+0100\n"
+"PO-Revision-Date: 2026-12-12 00:00+0100\n"
 "Last-Translator: ten-address-suggest contributors\n"
 "Language-Team: French\n"
 "Language: fr_FR\n"
@@ -17,7 +17,7 @@ msgstr ""
 msgid "Google Places address suggestions for the WooCommerce checkout."
 msgstr "Propose des adresses de facturation et de livraison avec Google Places lors de la commande sur WooCommerce."
 
-#: ten-address-suggest.php:39
+#: ten-address-suggest.php:43
 msgid "ten-address-suggest requires WooCommerce 10.3 or later."
 msgstr "ten-address-suggest nécessite WooCommerce 10.3 ou une version ultérieure."
 
@@ -53,6 +53,6 @@ msgstr "Supprimer la clé enregistrée"
 msgid "After saving, enable address autocomplete under WooCommerce → Settings → General. While shoppers type, the store sends the address fragment and country to Google. Disclose this use in your store policies."
 msgstr "Après avoir enregistré les réglages, activez la saisie automatique de l’adresse dans WooCommerce → Réglages → Général. Pendant la saisie, la boutique envoie à Google la partie de l’adresse déjà saisie et le pays. Indiquez-le dans votre politique de confidentialité."
 
-#: includes/settings.php:43
+#: includes/settings.php:48
 msgid "The key contains unexpected characters or has an invalid length."
 msgstr "La clé contient des caractères inattendus ou sa longueur est incorrecte."

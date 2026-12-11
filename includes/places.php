@@ -27,19 +27,22 @@ function consume_slot( $name, $limit ) {
 	global $wpdb;
 	$table = $wpdb->prefix . 'wc_rate_limits';
 	$now = time();
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Atomically initialize or renew the shared window. A cached expiry can reset a live counter.
 	$result = $wpdb->query( $wpdb->prepare(
-		"INSERT INTO {$table} (rate_limit_key, rate_limit_expiry, rate_limit_remaining)
+		'INSERT INTO %i (rate_limit_key, rate_limit_expiry, rate_limit_remaining)
 		VALUES (%s, %d, %d) ON DUPLICATE KEY UPDATE
 		rate_limit_remaining = IF(rate_limit_expiry <= %d, %d, rate_limit_remaining),
-		rate_limit_expiry = IF(rate_limit_expiry <= %d, %d, rate_limit_expiry)",
-		$name, $now + 60, $limit, $now, $limit, $now, $now + 60
+		rate_limit_expiry = IF(rate_limit_expiry <= %d, %d, rate_limit_expiry)',
+		$table, $name, $now + 60, $limit, $now, $limit, $now, $now + 60
 	) );
 	if ( false === $result ) {
 		return false;
 	}
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- The conditional write's affected row count must decide admission across workers.
 	return 1 === $wpdb->query( $wpdb->prepare(
-		"UPDATE {$table} SET rate_limit_remaining = rate_limit_remaining - 1
-		WHERE rate_limit_key = %s AND rate_limit_remaining > 0 AND rate_limit_expiry > %d", $name, $now
+		'UPDATE %i SET rate_limit_remaining = rate_limit_remaining - 1
+		WHERE rate_limit_key = %s AND rate_limit_remaining > 0 AND rate_limit_expiry > %d',
+		$table, $name, $now
 	) );
 }
 
@@ -92,7 +95,11 @@ function lookup( $request, $action ) {
 		$mask = 'addressComponents';
 		$args = array( 'method' => 'GET' );
 	}
-	$peer = hash_hmac( 'sha256', $_SERVER['REMOTE_ADDR'] ?? '', wp_salt( 'nonce' ) );
+	// Use only the immediate peer. Missing and malformed addresses share one budget.
+	$ip = isset( $_SERVER['REMOTE_ADDR'] ) && is_string( $_SERVER['REMOTE_ADDR'] )
+		? filter_var( wp_unslash( $_SERVER['REMOTE_ADDR'] ), FILTER_VALIDATE_IP )
+		: false;
+	$peer = hash_hmac( 'sha256', false === $ip ? '' : inet_ntop( inet_pton( $ip ) ), wp_salt( 'nonce' ) );
 	if ( ! consume_slot( 'ten_address_' . $peer, 40 ) || ! consume_slot( 'ten_address_all', 300 ) ) {
 		return unavailable( 429 );
 	}

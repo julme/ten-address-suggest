@@ -35,13 +35,21 @@ add_action( 'woocommerce_settings_save_' . ID, function () {
 		delete_option( KEY_OPTION );
 		return;
 	}
-	$key = isset( $_POST['ten_address_key'] ) && is_string( $_POST['ten_address_key'] ) ? trim( wp_unslash( $_POST['ten_address_key'] ) ) : '';
-	if ( '' === $key ) {
+	if ( ! isset( $_POST['ten_address_key'] ) || ! is_string( $_POST['ten_address_key'] ) ) {
 		return;
 	}
-	if ( ! preg_match( '/^[A-Za-z0-9_-]{20,160}$/D', $key ) ) {
+	// Validate the entire secret. Removing markup or escapes could silently change the key.
+	$key = filter_var(
+		wp_unslash( $_POST['ten_address_key'] ),
+		FILTER_VALIDATE_REGEXP,
+		array( 'options' => array( 'regexp' => '/^\s*(?:[A-Za-z0-9_-]{20,160}\s*)?$/D' ) )
+	);
+	if ( false === $key ) {
 		\WC_Admin_Settings::add_error( __( 'The key contains unexpected characters or has an invalid length.', 'ten-address-suggest' ) );
 		return;
 	}
-	update_option( KEY_OPTION, $key, false );
+	$key = trim( $key, " \t\n\r\v\f" );
+	if ( '' !== $key ) {
+		update_option( KEY_OPTION, $key, false );
+	}
 } );
