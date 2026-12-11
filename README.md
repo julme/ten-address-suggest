@@ -4,13 +4,13 @@ Google Places address suggestions for WooCommerce billing and shipping, using th
 
 A shopper chooses a country and types the first few characters of a street address. WooCommerce shows matching places in its checkout. Selecting one fills the street, city, postcode and applicable state or province. The shopper can keep an apartment or unit they already entered, edit the result, or type the address by hand.
 
-**v0.1.0 is a pre-release for checkout testing.** The address mapping and browser adapter passed their standalone tests. A live Google lookup, a full test order and coexistence with WooPayments still need verification on a store. [Version notes](docs/releases/v0.1.0.md)
+**v0.1.1 is a pre-release for checkout testing.** If the selected address is unavailable or the shopper changes country during the lookup, the form keeps the manually entered details. [Version notes](docs/releases/v0.1.1.md)
 
 ## Install on a test store
 
 The declared minimums are WordPress 6.7, WooCommerce 10.3 and PHP 7.4. Use an HTTPS checkout and a Google Cloud project with billing and Places API (New) enabled.
 
-1. Download the installable ZIP. In WordPress, open **Plugins → Add Plugin → Upload Plugin**, install the ZIP and activate the extension. [Download the WordPress ZIP](dist/ten-address-suggest-0.1.0.zip?raw=1)
+1. Download the [WordPress ZIP](dist/ten-address-suggest-0.1.1.zip?raw=1). In WordPress, open **Plugins → Add Plugin → Upload Plugin**, install the ZIP and activate the extension. [SHA-256 checksum](dist/ten-address-suggest-0.1.1.zip.sha256)
 2. Save your restricted Google server key under **WooCommerce → Settings → Address suggestions**.
 3. Under **WooCommerce → Settings → General**, turn on **Address autocomplete** and save. If the preferred provider selector appears, choose **ten-address-suggest**.
 
@@ -27,7 +27,7 @@ python3 -B tests/test_wordpress_org.py -v
 python3 tools/package.py build
 ```
 
-The packager reads the ten distribution files from `HEAD`, compares them with the working tree and writes a versioned WordPress ZIP and its SHA-256 file. Use `--tag v0.1.0` to require a specific version. Commit changes to the distribution files before packaging. Use a fresh output directory for a different build of the same version. The compressed 0.1.0 author update has its own source revision and reproduction instructions. [Release reproduction instructions](docs/releases/v0.1.0.md#recreate-the-installer)
+The packager reads the ten distribution files from `HEAD`, compares them with the working tree and writes a versioned WordPress ZIP and its SHA-256 file. Use `--tag v0.1.1` to require this version. Commit changes to the distribution files before packaging. Use a fresh output directory for a different build of the same version. The compressed 0.1.0 author update has its own [reproduction instructions](docs/releases/v0.1.0.md#recreate-the-installer).
 
 **Check and package** runs on pull requests, pushes to `main`, `v*` tags and manual runs. It checks PHP and JavaScript, recompiles the French catalog and builds one candidate. Four disposable jobs install the candidate on WordPress 6.7.12 with WooCommerce 10.3.0 and on current stable WordPress and WooCommerce, each with WooPayments absent and active. Every job verifies the ZIP checksum and the upstream plugin digests.
 
@@ -37,7 +37,7 @@ The jobs exercise the REST endpoints with WP-CLI and run Chrome against the Chec
 
 ## Publish a stable release to WordPress.org
 
-The [WordPress.org workflow](.github/workflows/wordpress-org.yml) is prepared for use after directory approval and SVN access. Publishing a stable GitHub release tagged `vX.Y.Z` runs the four checkout configurations on that release. A successful run stages the exact tested files in SVN, creates a new version tag and checks the public directory. The pre-release `v0.1.0` is excluded. The [release guide](docs/wordpress-org.md) covers the protected environment, offline rehearsal, confirmation emails and delayed directory updates.
+The [WordPress.org workflow](.github/workflows/wordpress-org.yml) is prepared for use after directory approval and SVN access. Publishing a stable GitHub release tagged `vX.Y.Z` runs the four checkout configurations on that release. A successful run stages the exact tested files in SVN, creates a new version tag and checks the public directory. GitHub pre-releases are excluded. The [release guide](docs/wordpress-org.md) covers the protected environment, offline rehearsal, confirmation emails and delayed directory updates.
 
 ## How it works
 
@@ -54,4 +54,4 @@ The extension implements its own PHP provider, Google REST client and JavaScript
 
 Original project code, translations, tests and documentation are licensed under **GPL-3.0-or-later**. Google Maps Platform terms apply to the external service and its content. [GNU GPL](LICENSE) · [Google Maps Platform terms](https://cloud.google.com/maps-platform/terms)
 
-The repository includes the readable PHP and JavaScript shipped in the installer, the gettext translation sources, standalone tests and instructions for verifying the ZIP. [Tests](tests/) · [Package instructions](docs/releases/v0.1.0.md#recreate-the-installer)
+The repository includes the readable PHP and JavaScript shipped in the installer, the gettext translation sources, standalone tests and instructions for verifying the ZIP. [Tests](tests/) · [Package instructions](docs/releases/v0.1.1.md#recreate-the-installer)
