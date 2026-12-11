@@ -25,8 +25,10 @@ The installation guide covers key restrictions, the first checkout test, trouble
 
 ## Source and license
 
-This independent extension is maintained by julme. It implements its own PHP provider, Google REST client and JavaScript adapter. The WooPayments address provider from Automattic served as an architectural reference. WooCommerce supplies the public provider interface and checkout UI. The notice identifies both upstream revisions and their license declarations. [Maintainer](https://github.com/julme) · [Source and license notices](NOTICE.md)
+Julien Menichini (`julme`) wrote and maintains this independent extension. [WordPress.org profile](https://profiles.wordpress.org/julme/) · [GitHub profile](https://github.com/julme)
+
+The extension implements its own PHP provider, Google REST client and JavaScript adapter. The WooPayments address provider from Automattic served as an architectural reference. WooCommerce supplies the public provider interface and checkout UI. The notice identifies both upstream revisions and their license declarations. [Source and license notices](NOTICE.md)
 
 Original project code, translations, tests and documentation are licensed under **GPL-3.0-or-later**. Google Maps Platform terms apply to the external service and its content. [GNU GPL](LICENSE) · [Google Maps Platform terms](https://cloud.google.com/maps-platform/terms)
 
-The repository includes the readable PHP and JavaScript shipped in the installer, the gettext translation sources, standalone tests and instructions for recreating the ZIP from the tag. [Tests](tests/) · [Package instructions](docs/releases/v0.1.0.md#recreate-the-installer)
+The repository includes the readable PHP and JavaScript shipped in the installer, the gettext translation sources, standalone tests and instructions for verifying the ZIP. [Tests](tests/) · [Package instructions](docs/releases/v0.1.0.md#recreate-the-installer)

@@ -3,6 +3,8 @@
  * Plugin Name: ten-address-suggest
  * Description: Google Places address suggestions for the WooCommerce checkout.
  * Version: 0.1.0
+ * Author: Julien Menichini
+ * Author URI: https://profiles.wordpress.org/julme/
  * Requires at least: 6.7
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
