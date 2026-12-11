@@ -70,7 +70,9 @@ async function suggestion(page, type, query, expected) {
     const option = list.getByRole('option');
     await expect(option).toHaveCount(1);
     await expect(option).toContainText(expected.address_1);
-    await expect(page.getByText('Google Maps', { exact: true })).toBeVisible();
+    // Classic checkout keeps the other form's hidden attribution in the DOM.
+    const footer = page.locator('.suggestions-list:visible ~ .woocommerce-address-autocomplete-branding');
+    await expect(footer.getByText('Google Maps', { exact: true })).toBeVisible();
     return option;
 }
 
