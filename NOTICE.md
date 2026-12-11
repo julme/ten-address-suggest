@@ -2,7 +2,7 @@
 
 ## ten-address-suggest
 
-The original PHP, JavaScript, translations, tests, maintenance script and documentation in this project are licensed under the GNU General Public License, version 3 or any later version (`GPL-3.0-or-later`). Commit `8904337` identifies the source corresponding to the updated 0.1.0 installer, including the French catalog used to build the bundled translation. [License text](LICENSE) · [Corresponding source](https://github.com/julme/ten-address-suggest/tree/8904337f9062b8505f427906d22f0386937206f2)
+The original PHP, JavaScript, translations, tests, maintenance script and documentation in this project are licensed under the GNU General Public License, version 3 or any later version (`GPL-3.0-or-later`). The `v0.1.1` tag contains the corresponding sources, including the French catalog and the packaging instructions. [License text](LICENSE) · [Version 0.1.1 source](https://github.com/julme/ten-address-suggest/tree/v0.1.1) · [Updated 0.1.0 installer source](https://github.com/julme/ten-address-suggest/tree/8904337f9062b8505f427906d22f0386937206f2)
 
 ## WooPayments
 

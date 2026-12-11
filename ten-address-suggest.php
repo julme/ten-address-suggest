@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ten-address-suggest
  * Description: Google Places address suggestions for the WooCommerce checkout.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Author: Julien Menichini
  * Author URI: https://profiles.wordpress.org/julme/
  * Requires at least: 6.7
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 
 const ID = 'ten-address-suggest';
 const KEY_OPTION = 'ten_address_suggest_google_key';
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 
 function configured() {
 	return '' !== (string) get_option( KEY_OPTION, '' );
