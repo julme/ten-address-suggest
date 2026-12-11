@@ -19,8 +19,20 @@ function field(page, type, name) {
 }
 
 async function openCheckout(page) {
-    const cart = await page.request.get(`/?add-to-cart=${process.env.PRODUCT_ID}`);
-    expect(cart.ok()).toBe(true);
+    // The form-based add-to-cart notice can take focus mid-query in Checkout 10.3.
+    // Use the shopper's cookie jar and verify the actual cart before opening checkout.
+    const endpoint = '/wp-json/wc/store/v1/cart';
+    const cart = await page.request.get(endpoint);
+    await expect(cart).toBeOK();
+    const nonce = cart.headers().nonce;
+    expect(nonce).toBeTruthy();
+    const id = Number(process.env.PRODUCT_ID);
+    const added = await page.request.post(endpoint + '/add-item', {
+        headers: { Nonce: nonce },
+        data: { id, quantity: 1 },
+    });
+    await expect(added).toBeOK();
+    expect((await added.json()).items).toMatchObject([{ id, quantity: 1 }]);
     await page.goto('/checkout/');
     if (classic) {
         await page.locator('#ship-to-different-address-checkbox').check();
@@ -50,7 +62,9 @@ async function prepareAddress(page, type, address) {
 async function suggest(page, type, query, expected) {
     await prepareAddress(page, type, expected);
     // Blocks reattaches the street input at the third character to disable browser autofill.
-    await field(page, type, 'address_1').pressSequentially(query, { delay: 32 });
+    const street = field(page, type, 'address_1');
+    await street.pressSequentially(query, { delay: 32 });
+    await expect(street).toHaveValue(query);
     const list = page.locator('.suggestions-list:visible');
     await expect(list).toHaveCount(1);
     const option = list.getByRole('option');

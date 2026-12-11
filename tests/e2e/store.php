@@ -37,6 +37,14 @@ if ( 'seed' !== $args[0] || get_option( 'ten_address_e2e_product' ) ) {
     WP_CLI::error( 'Expected an empty checkout fixture.' );
 }
 
+// WooCommerce 11.3 can query this table before its activation hook creates it.
+global $wpdb;
+$attributes = $wpdb->prefix . 'woocommerce_attribute_taxonomies';
+if ( $attributes !== $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $attributes ) ) ) ) {
+    WP_CLI::error( 'WooCommerce activation did not create its attribute table.' );
+}
+WP_CLI::success( 'Confirmed the WooCommerce attribute table after activation.' );
+
 WC_Install::create_pages();
 if ( ! has_block( 'woocommerce/checkout', wc_get_page_id( 'checkout' ) ) ) {
     WP_CLI::error( 'WooCommerce did not generate the Checkout block.' );

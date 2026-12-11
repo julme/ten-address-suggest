@@ -6,6 +6,11 @@ if ( ! defined( 'TEN_ADDRESS_E2E' ) || ! TEN_ADDRESS_E2E || 'local' !== wp_get_e
 }
 
 add_filter( 'pre_wp_mail', '__return_true' );
+// Suppress fixture emails during seeding. The WP-CLI integration test owns its HTTP fixtures.
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+    return;
+}
+
 add_filter( 'pre_http_request', function ( $pre, $args, $url ) {
     $host = wp_parse_url( $url, PHP_URL_HOST );
     $path = wp_parse_url( $url, PHP_URL_PATH );

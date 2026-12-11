@@ -62,17 +62,20 @@ site_wp plugin install "$RUNNER_TEMP"/candidate/ten-address-suggest-*.zip --acti
 site_wp plugin is-active ten-address-suggest
 site_wp rewrite structure '/%postname%/'
 site_wp plugin list --fields=name,status,version | tee "$reports/plugins.txt"
-site_wp eval-file "$PWD/tests/e2e/store.php" seed
-site_wp eval-file "$PWD/tests/places-wp-cli.php" | tee "$reports/integration.txt"
 mkdir -p "$WP_ROOT/wp-content/mu-plugins"
 cp tests/e2e/places.php "$WP_ROOT/wp-content/mu-plugins/test-places.php"
+site_wp eval-file "$PWD/tests/e2e/store.php" seed
+site_wp eval-file "$PWD/tests/places-wp-cli.php" | tee "$reports/integration.txt"
 PRODUCT_ID=$(site_wp option get ten_address_e2e_product)
 export PRODUCT_ID
 checkout_id=$(site_wp option get woocommerce_checkout_page_id)
 php "$WP_PHAR" --path="$WP_ROOT" server --host=127.0.0.1 --port=8080 > "$RUNNER_TEMP/server.log" 2>&1 &
 server_pid=$!
 trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-curl -fsS --retry 10 --retry-connrefused --retry-delay 1 --max-time 15 "$origin/" -o /dev/null
+curl -fs --retry 10 --retry-connrefused --retry-delay 1 --max-time 15 "$origin/" -o /dev/null || {
+    echo "The disposable checkout server did not become ready." >&2
+    exit 1
+}
 
 # Test WooCommerce's generated block page before switching that same page to the shortcode.
 failed=0
