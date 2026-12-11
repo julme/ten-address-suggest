@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: ten-address-suggest 0.1.0\n"
+"POT-Creation-Date: 2026-12-11 00:00+0100\n"
+"PO-Revision-Date: 2026-12-11 00:00+0100\n"
+"Last-Translator: ten-address-suggest contributors\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: ten-address-suggest\n"
+
+#: ten-address-suggest.php:4
+msgid "Google Places address suggestions for the WooCommerce checkout."
+msgstr "Propose des adresses de facturation et de livraison avec Google Places lors de la commande sur WooCommerce."
+
+#: ten-address-suggest.php:39
+msgid "ten-address-suggest requires WooCommerce 10.3 or later."
+msgstr "ten-address-suggest nécessite WooCommerce 10.3 ou une version ultérieure."
+
+#: includes/places.php:7
+msgid "Enter the address manually."
+msgstr "Saisissez l’adresse manuellement."
+
+#: includes/settings.php:7
+msgid "Address suggestions"
+msgstr "Suggestions d’adresses"
+
+#: includes/settings.php:16
+msgid "Checkout address suggestions"
+msgstr "Suggestions d’adresses lors de la commande"
+
+#: includes/settings.php:17
+msgid "Enable Places API (New) on your own Google Cloud project with billing enabled. Google bills your project directly. Restrict the key to this API and, when available, your server’s fixed outbound IP."
+msgstr "Activez Places API (New) dans votre projet Google Cloud et vérifiez que la facturation est activée. Google facture directement votre projet. Limitez la clé à cette API et, si votre serveur dispose d’une adresse IP de sortie fixe, à cette adresse IP."
+
+#: includes/settings.php:18
+msgid "Google Places server API key"
+msgstr "Clé API serveur pour Google Places"
+
+#: includes/settings.php:21
+msgid "A key is saved. Leave the field empty to keep it, or enter a replacement."
+msgstr "Une clé est déjà enregistrée. Laissez le champ vide pour la conserver ou saisissez une nouvelle clé pour la remplacer."
+
+#: includes/settings.php:22
+msgid "Remove the saved key"
+msgstr "Supprimer la clé enregistrée"
+
+#: includes/settings.php:24
+msgid "After saving, enable address autocomplete under WooCommerce → Settings → General. While shoppers type, the store sends the address fragment and country to Google. Disclose this use in your store policies."
+msgstr "Après avoir enregistré les réglages, activez la saisie automatique de l’adresse dans WooCommerce → Réglages → Général. Pendant la saisie, la boutique envoie à Google la partie de l’adresse déjà saisie et le pays. Indiquez-le dans votre politique de confidentialité."
+
+#: includes/settings.php:43
+msgid "The key contains unexpected characters or has an invalid length."
+msgstr "La clé contient des caractères inattendus ou sa longueur est incorrecte."
