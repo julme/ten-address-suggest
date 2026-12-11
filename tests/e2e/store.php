@@ -1,9 +1,23 @@
 <?php
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Invoked through WP-CLI in the disposable checkout job only.
-if ( ! defined( 'WP_CLI' ) || ! WP_CLI || ! defined( 'TEN_ADDRESS_E2E' ) || ! TEN_ADDRESS_E2E
-    || 'http://127.0.0.1:8080' !== get_option( 'siteurl' ) ) {
-    throw new RuntimeException( 'Expected the disposable checkout test site.' );
+if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
+    throw new RuntimeException( 'Run the store fixture through WP-CLI.' );
+}
+if ( ! defined( 'TEN_ADDRESS_E2E' ) || true !== TEN_ADDRESS_E2E || 'local' !== wp_get_environment_type() ) {
+    WP_CLI::error( 'The disposable site marker or local environment is missing.' );
+}
+if ( 'checkout_test' !== DB_NAME || '127.0.0.1:' . getenv( 'MYSQL_PORT' ) !== DB_HOST ) {
+    WP_CLI::error( 'Expected the disposable MySQL service.' );
+}
+foreach ( array( 'home', 'siteurl' ) as $option ) {
+    if ( 'http://127.0.0.1:8080' !== get_option( $option ) ) {
+        WP_CLI::error( "Unexpected $option for the loopback test server." );
+    }
+}
+if ( 'verify' === $args[0] ) {
+    WP_CLI::success( 'Confirmed disposable WordPress site and database.' );
+    return;
 }
 
 if ( 'order' === $args[0] ) {
