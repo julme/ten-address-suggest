@@ -26,6 +26,8 @@ jobs:
   checks:
     needs: release
     uses: ./.github/workflows/checks.yml
+    with:
+      wordpress_org: true
 
   deploy:
     needs: checks
@@ -58,7 +60,7 @@ jobs:
             sudo apt-get install -y --no-install-recommends subversion
           fi
           svn --version --quiet
-      - name: Verify the tested ZIP and prepare trunk and a new SVN tag
+      - name: Verify the tested WordPress.org ZIP and prepare trunk and a new SVN tag
         env:
           TESTED_SHA256: ${{ needs.checks.outputs.sha256 }}
         run: python3 -B tools/wordpress_org.py stage

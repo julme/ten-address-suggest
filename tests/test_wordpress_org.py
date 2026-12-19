@@ -33,7 +33,7 @@ class ReleaseTests(unittest.TestCase):
         self.root = self.temp / "wordpress-org"
         self.source = self.temp / "source"
         self.candidate = self.temp / "candidate"
-        self.zip = self.candidate / f"{wp.SLUG}-{VERSION}.zip"
+        self.zip = self.candidate / f"{wp.SLUG}-{VERSION}-wordpress-org.zip"
         self.checksum = self.zip.with_suffix(".zip.sha256")
         self.event = {"action": "published", "release": {
             "id": 123, "tag_name": TAG, "draft": False, "prerelease": False,
@@ -53,7 +53,7 @@ class ReleaseTests(unittest.TestCase):
         self.php = self.source / f"{wp.SLUG}.php"
         self.readme = self.source / "readme.txt"
         old = package.version(None)
-        for path in (self.php, self.readme):
+        for path in (self.php, self.readme, self.source / "licenses/NOTICE.md"):
             path.write_text(path.read_text().replace(old, VERSION))
         source = patch.object(package, "ROOT", self.source)
         source.start()
@@ -66,10 +66,53 @@ class ReleaseTests(unittest.TestCase):
             "commit", "-qm", "Synthetic stable release",
         ]):
             subprocess.run(["git", *args], cwd=self.source, check=True)
-        with patch.object(sys, "argv", ["package.py", str(self.candidate), "--tag", TAG]):
+        self.package_installer("--wordpress-org")
+        self.digest = sha256(self.zip.read_bytes()).hexdigest()
+
+    def package_installer(self, *args):
+        with patch.object(sys, "argv", ["package.py", str(self.candidate), "--tag", TAG, *args]):
             with contextlib.redirect_stdout(io.StringIO()):
                 package.main()
-        self.digest = sha256(self.zip.read_bytes()).hexdigest()
+
+    def test_distribution_contents(self):
+        self.build()
+        self.package_installer()
+        github_zip = self.candidate / f"{wp.SLUG}-{VERSION}.zip"
+        github_bytes = github_zip.read_bytes()
+        github = package.verified_files(github_bytes)
+        directory = wp.tested_files(self.candidate, VERSION, self.digest)
+        self.assertEqual(github_zip.with_suffix(".zip.sha256").read_text(),
+                         f"{sha256(github_bytes).hexdigest()}  {github_zip.name}\n")
+        self.assertEqual(set(github) - set(directory), {
+            f"languages/{wp.SLUG}-fr_FR.mo", f"languages/{wp.SLUG}-fr_FR.po", f"languages/{wp.SLUG}.pot",
+        })
+        self.assertFalse(any(name.startswith("languages/") for name in directory))
+        self.assertEqual({name for name in directory if directory[name] != github[name]},
+                         {self.php.name, "readme.txt", "licenses/NOTICE.md"})
+        self.assertIn(b"Domain Path: /languages", github[self.php.name])
+        self.assertIn(b"set_custom_path", github[self.php.name])
+        self.assertIn(b"Text Domain: ten-address-suggest", directory[self.php.name])
+        self.assertNotIn(b"/languages", directory[self.php.name])
+        self.assertNotIn(b"set_custom_path", directory[self.php.name])
+        self.assertIn(b"language packs", directory["readme.txt"])
+        self.assertIn(b"language packs", directory["licenses/NOTICE.md"])
+        self.assertEqual(self.zip.read_bytes(), package.build(wordpress_org=True))
+        self.assertEqual(github, {name: (self.source / name).read_bytes() for name in package.FILES})
+
+    def test_github_installer_cannot_be_deployed_even_if_renamed(self):
+        self.build()
+        github = package.build()
+        self.zip.write_bytes(github)
+        digest = sha256(github).hexdigest()
+        self.checksum.write_text(f"{digest}  {self.zip.name}\n")
+        with self.assertRaises(SystemExit):
+            wp.tested_files(self.candidate, VERSION, digest)
+
+    def test_changed_translation_loader_requires_review(self):
+        self.php.write_text(self.php.read_text().replace("set_custom_path", "different_loader"))
+        with self.assertRaisesRegex(SystemExit, "translation edits"):
+            self.build()
+        self.assertFalse(self.zip.exists())
 
     def test_release_gate(self):
         self.assertEqual(wp.release_version(self.event), VERSION)
@@ -118,7 +161,8 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             wp.tested_files(self.candidate, VERSION, self.digest)
         # Even with a new matching checksum, reject unexpected files and changed code.
-        for path in ("../escape", f"{wp.SLUG}/includes/places.php"):
+        for path in ("../escape", f"{wp.SLUG}/includes/places.php", f"{wp.SLUG}/{self.php.name}",
+                     f"{wp.SLUG}/languages/", f"{wp.SLUG}/languages/{wp.SLUG}-fr_FR.mo"):
             with ZipFile(io.BytesIO(original)) as src, ZipFile(self.zip, "w") as dst:
                 for item in src.infolist():
                     if item.filename != path:
@@ -150,7 +194,7 @@ class ReleaseTests(unittest.TestCase):
         files = wp.tested_files(self.candidate, wp.release_version(self.event), self.digest)
         with patch.object(wp, "svn", side_effect=self.fake_svn):
             wp.stage(self.root, VERSION, files)
-        self.assertEqual(set(files), set(package.FILES))
+        self.assertEqual(set(files), set(package.WORDPRESS_ORG_FILES))
         self.assertEqual(wp.tree(self.root / "trunk"), files)
         self.assertEqual(wp.tree(self.root / f"tags/{VERSION}"), files)
         self.assertEqual(wp.tree(self.root / "tags/1.2.2"), {"old": b"keep old release"})

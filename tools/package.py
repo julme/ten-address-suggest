@@ -10,23 +10,74 @@ from pathlib import Path
 import re
 import stat
 import subprocess
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "ten-address-suggest"
-FILES = (
+WORDPRESS_ORG_FILES = (
     "LICENSE",
     "licenses/NOTICE.md",
     "assets/provider.js",
     "includes/places.php",
     "includes/settings.php",
-    "languages/ten-address-suggest-fr_FR.mo",
-    "languages/ten-address-suggest-fr_FR.po",
-    "languages/ten-address-suggest.pot",
     "readme.txt",
     "ten-address-suggest.php",
 )
+FILES = WORDPRESS_ORG_FILES + (
+    "languages/ten-address-suggest-fr_FR.mo",
+    "languages/ten-address-suggest-fr_FR.po",
+    "languages/ten-address-suggest.pot",
+)
+
+# Only the WordPress.org installer uses language packs exclusively. Keep these
+# edits exact so a changed loader or notice requires review before shipping.
+WORDPRESS_ORG_EDITS = {
+    f"{SLUG}.php": (
+        (b" * Domain Path: /languages\n", b""),
+        (
+            b"// WordPress 6.8+ registers the Domain Path header automatically for on-demand loading.\n"
+            b"if ( version_compare( $GLOBALS['wp_version'], '6.8', '<' ) ) {\n"
+            b"\t$GLOBALS['wp_textdomain_registry']->set_custom_path( ID, __DIR__ . '/languages' );\n"
+            b"}\n\n",
+            b"",
+        ),
+    ),
+    "readme.txt": (
+        (
+            b"The plugin includes English and French (fr_FR) messages.",
+            b"WordPress manages translations for the directory version through language packs.",
+        ),
+        (
+            b"Load translations on demand, retain the bundled French catalog and update the service disclosures and source notices.",
+            b"Use WordPress language packs for the directory version and update the service disclosures and source notices.",
+        ),
+    ),
+    "licenses/NOTICE.md": (
+        (
+            b"The installer contains the readable PHP and JavaScript sources and the French catalog source.",
+            b"This WordPress.org package includes the readable PHP and JavaScript sources and uses WordPress language packs. "
+            b"It omits the bundled translation files and their local loading path.",
+        ),
+        (
+            b"tag also includes the tests and packaging instructions.",
+            b"tag includes the French translation, tests and packaging instructions for the GitHub installer.",
+        ),
+    ),
+}
+
+
+def wordpress_org_content(name, content):
+    for old, new in WORDPRESS_ORG_EDITS.get(name, ()):
+        if content.count(old) != 1:
+            raise SystemExit(f"Review the WordPress.org translation edits for {name}.")
+        content = content.replace(old, new)
+    return content
+
+
+def installer_name(version, *, wordpress_org=False):
+    suffix = "-wordpress-org" if wordpress_org else ""
+    return f"{SLUG}-{version}{suffix}.zip"
 
 
 def version(tag):
@@ -45,9 +96,10 @@ def version(tag):
     return value
 
 
-def verified_files(archive):
+def verified_files(archive, *, wordpress_org=False):
     """Return only the checked distribution bytes, without extracting ZIP paths."""
-    expected = {f"{SLUG}/{name}": name for name in FILES}
+    manifest = WORDPRESS_ORG_FILES if wordpress_org else FILES
+    expected = {f"{SLUG}/{name}": name for name in manifest}
     directories = {f"{p}/" for name in expected for p in Path(name).parents if p != Path(".")}
     files = {}
     with ZipFile(io.BytesIO(archive)) as package:
@@ -59,17 +111,22 @@ def verified_files(archive):
             if not name or stat.S_IFMT(item.external_attr >> 16) not in (0, stat.S_IFREG):
                 raise SystemExit("Unexpected installer contents.")
             path = ROOT / name
-            if path.is_symlink() or item.file_size != path.stat().st_size:
+            if path.is_symlink():
+                raise SystemExit(f"Unexpected symlink for {name}.")
+            source = path.read_bytes()
+            if wordpress_org:
+                source = wordpress_org_content(name, source)
+            if item.file_size != len(source):
                 raise SystemExit(f"{name} differs from the packaged Git revision.")
             files[name] = package.read(item)
-            if files[name] != path.read_bytes():
+            if files[name] != source:
                 raise SystemExit(f"{name} differs from the packaged Git revision.")
     if expected:
         raise SystemExit("Missing installer files.")
     return files
 
 
-def build():
+def build(*, wordpress_org=False):
     # Keep the original v0.1.0 archive format, independent of commit time and timezone.
     archive = subprocess.check_output(
         [
@@ -78,7 +135,20 @@ def build():
         ],
         cwd=ROOT, env={**os.environ, "TZ": "UTC"},
     )
-    verified_files(archive)
+    files = verified_files(archive)
+    if not wordpress_org:
+        return archive
+
+    # Match the order, Unix file modes and timestamp of the reviewed directory ZIP.
+    output = io.BytesIO()
+    with ZipFile(output, "w") as package:
+        for name in sorted(WORDPRESS_ORG_FILES):
+            entry = ZipInfo(f"{SLUG}/{name}", (2026, 12, 15, 0, 0, 0))
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            package.writestr(entry, wordpress_org_content(name, files[name]))
+    archive = output.getvalue()
+    verified_files(archive, wordpress_org=True)
     return archive
 
 
@@ -86,9 +156,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="directory for the ZIP and SHA-256 file")
     parser.add_argument("--tag", help="require the plugin version to match this release tag")
+    parser.add_argument("--wordpress-org", action="store_true", help="use WordPress.org language packs")
     args = parser.parse_args()
-    name = f"{SLUG}-{version(args.tag)}.zip"
-    archive = build()
+    name = installer_name(version(args.tag), wordpress_org=args.wordpress_org)
+    archive = build(wordpress_org=args.wordpress_org)
     checksum = f"{hashlib.sha256(archive).hexdigest()}  {name}\n"
     args.output.mkdir(parents=True, exist_ok=True)
     files = {args.output / name: archive, args.output / (name + ".sha256"): checksum.encode()}

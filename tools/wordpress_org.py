@@ -48,12 +48,12 @@ def recheck(event):
 
 
 def tested_files(directory, version, digest):
-    name = f"{SLUG}-{version}.zip"
+    name = package.installer_name(version, wordpress_org=True)
     archive = (directory / name).read_bytes()
     checksum = (directory / (name + ".sha256")).read_bytes()
     if sha256(archive).hexdigest() != digest or checksum != f"{digest}  {name}\n".encode():
         raise SystemExit("Installer does not match the tested SHA-256 and checksum file.")
-    return package.verified_files(archive)
+    return package.verified_files(archive, wordpress_org=True)
 
 
 def svn(root, *args, password=None):

@@ -27,7 +27,7 @@ python3 -B tests/test_wordpress_org.py -v
 python3 tools/package.py build
 ```
 
-The packager reads the ten distribution files, including `licenses/NOTICE.md`, from `HEAD`, compares them with the working tree and writes a versioned WordPress ZIP and its SHA-256 file. Use `--tag v0.1.2` to require this version. Commit changes to the distribution files before packaging. Use a fresh output directory for a different build of the same version. The compressed 0.1.0 author update has its own [reproduction instructions](docs/releases/v0.1.0.md#recreate-the-installer).
+By default the packager reads the ten GitHub distribution files, including `licenses/NOTICE.md`, from `HEAD`, compares them with the working tree and writes a versioned WordPress ZIP and its SHA-256 file. Use `--tag v0.1.2` to require this version. Commit changes to the distribution files before packaging. Use a fresh output directory for a different build of the same version. The compressed 0.1.0 author update has its own [reproduction instructions](docs/releases/v0.1.0.md#recreate-the-installer).
 
 **Check and package** runs on pull requests, pushes to `main`, `v*` tags and manual runs. It checks PHP and JavaScript, recompiles the French catalog and builds one candidate. Four disposable jobs install the candidate on WordPress 6.7.12 with WooCommerce 10.3.0 and on current stable WordPress and WooCommerce, each with WooPayments absent and active. Every job verifies the ZIP checksum and the upstream plugin digests.
 
@@ -37,14 +37,14 @@ The jobs exercise the REST endpoints with WP-CLI and run Chrome against the Chec
 
 ## Publish a stable release to WordPress.org
 
-The [WordPress.org workflow](.github/workflows/wordpress-org.yml) is prepared for use after directory approval and SVN access. Publishing a stable GitHub release tagged `vX.Y.Z` runs the four checkout configurations on that release. A successful run stages the exact tested files in SVN, creates a new version tag and checks the public directory. GitHub pre-releases are excluded. The [release guide](docs/wordpress-org.md) covers the protected environment, offline rehearsal, confirmation emails and delayed directory updates.
+The [WordPress.org workflow](.github/workflows/wordpress-org.yml) requests a separate installer when a stable GitHub release tagged `vX.Y.Z` is published. All four checkout configurations test the WordPress.org ZIP, which uses language packs. The GitHub installer keeps the bundled French translation. A successful run stages the exact tested files in SVN, creates a new version tag and checks the public directory. GitHub pre-releases are excluded. The [release guide](docs/wordpress-org.md) covers the protected environment, offline rehearsal, confirmation emails and delayed directory updates.
 
 ## How it works
 
 - The extension uses WooCommerce’s native address provider interface for the Checkout block and the classic checkout shortcode. Billing and shipping have separate search sessions.
 - Once the shopper types at least three characters, WordPress requests suggestions from Google for the country selected in that form. Selecting a suggestion requests its address components. WooCommerce saves the address the shopper submits with the order.
 - The server holds the key and Google bills the merchant’s Cloud project for usage. WooPayments is optional. When enabled with a saved key, the extension suppresses WooPayments’ address-provider registration. WooCommerce still manages payment methods.
-- The settings and plugin messages are available in English and French (`fr_FR`).
+- The GitHub installer includes English and French (`fr_FR`) messages. Translations for the WordPress.org installer are managed through [translate.wordpress.org](https://translate.wordpress.org/).
 
 ## Source and license
 

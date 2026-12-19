@@ -9,6 +9,10 @@ on:
   workflow_dispatch:
   workflow_call:
     inputs:
+      wordpress_org:
+        description: Test the WordPress.org installer without bundled translations
+        type: boolean
+        default: false
       versions:
         description: Stable WooCommerce and WooPayments tags selected by the watcher
         type: string
@@ -57,10 +61,15 @@ jobs:
         run: python3 tools/upstream.py matrix
       - name: Assemble and verify the installer
         shell: bash
+        env:
+          WORDPRESS_ORG: ${{ inputs.wordpress_org }}
         run: |
           args=()
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
             args=(--tag "$GITHUB_REF_NAME")
+          fi
+          if [[ "${WORDPRESS_ORG:-}" == true ]]; then
+            args+=(--wordpress-org)
           fi
           python3 tools/package.py "$RUNNER_TEMP/candidate" "${args[@]}"
       - id: candidate
