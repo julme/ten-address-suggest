@@ -14,7 +14,7 @@ python3 -B tools/package.py build/wordpress-org --wordpress-org
 - GitHub builds `ten-address-suggest-X.Y.Z.zip` with the French PO and MO files, the POT template and the local language path.
 - WordPress.org builds `ten-address-suggest-X.Y.Z-wordpress-org.zip` with the same text domain and seven files. It omits `languages/`, the `Domain Path` header and the WordPress 6.7 fallback for bundled catalogs. The readme and license notice describe language packs. If the expected translation-related passages change, review the edits in [the packager](../tools/package.py) before releasing.
 
-For version 0.1.2 the directory build reproduces the reviewed ZIP (SHA-256 `517e7bba75bfd7005c4fc17ab95d3b6b5f3fd22875083304d9bc809a2670c48c`). The existing `v0.1.2` pre-release tag predates this workflow change. Use a new release tag containing the updated workflow for deployment.
+Version `1.0.0` is the first stable release planned for WordPress.org. Its [release notes](releases/v1.0.0.md) include the installer checksums and reproduction steps. The pre-release tag `v0.1.2` predates the split builds and icon deployment. The WordPress.org review covered the translation-free 0.1.2 archive (SHA-256 `517e7bba75bfd7005c4fc17ab95d3b6b5f3fd22875083304d9bc809a2670c48c`). Check the stable build separately before publication.
 
 ## Before the first release
 
