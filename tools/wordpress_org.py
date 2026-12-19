@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
+import struct
 import subprocess
 import time
 from urllib.request import urlopen
@@ -56,6 +57,28 @@ def tested_files(directory, version, digest):
     return package.verified_files(archive, wordpress_org=True)
 
 
+def release_icons(git_env):
+    """Read only the two directory icons from the verified release checkout."""
+    directory = package.ROOT / ".wordpress-org"
+    icons = {}
+    for size in (128, 256):
+        name = f"icon-{size}x{size}.png"
+        path = directory / name
+        if directory.is_symlink() or path.is_symlink() or not path.is_file() or path.stat().st_size > 1_000_000:
+            raise SystemExit(f"Missing, unsafe or oversized directory icon: {name}")
+        data = path.read_bytes()
+        header = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + struct.pack(">II", size, size)
+        if not data.startswith(header) or not data.endswith(b"\x00\x00\x00\x00IEND\xaeB\x60\x82"):
+            raise SystemExit(f"Expected a {size}x{size} PNG for {name}.")
+        committed = subprocess.check_output(
+            ["git", "show", f"HEAD:.wordpress-org/{name}"], cwd=package.ROOT, env=git_env
+        )
+        if data != committed:
+            raise SystemExit(f"Directory icon differs from the release commit: {name}")
+        icons[name] = data
+    return icons
+
+
 def svn(root, *args, password=None):
     subprocess.run(
         ["svn", *args, "--non-interactive", "--no-auth-cache"], cwd=root, check=True,
@@ -70,12 +93,52 @@ def tree(directory):
     return {p.relative_to(directory).as_posix(): p.read_bytes() for p in paths if p.is_file()}
 
 
-def check_trees(root, version, files):
+def stage_icons(root, icons):
+    assets = root / "assets"
+    if not assets.exists() and not assets.is_symlink():
+        svn(root, "mkdir", "assets")
+    elif not assets.is_symlink() and assets.is_dir():
+        svn(root, "update", "--ignore-externals", "--set-depth", "immediates", "assets")
+    if assets.is_symlink() or not assets.is_dir():
+        raise SystemExit("Unsafe SVN assets directory.")
+    for name, content in icons.items():
+        path = assets / name
+        target = f"assets/{name}"
+        if path.is_symlink() or (path.exists() and not path.is_file()):
+            raise SystemExit(f"Unsafe SVN icon path: {target}")
+        is_new = not path.exists()
+        if is_new or path.read_bytes() != content:
+            path.write_bytes(content)
+        if is_new:
+            svn(root, "add", "--no-ignore", "--no-auto-props", target)
+        svn(root, "propset", "svn:mime-type", "image/png", target)
+
+
+def check_trees(root, version, files, icons):
     if tree(root / "trunk") != files or tree(root / "tags" / version) != files:
         raise SystemExit("Staged SVN trees differ from the tested ZIP.")
+    assets = root / "assets"
+    for name, content in icons.items():
+        path = assets / name
+        if assets.is_symlink() or path.is_symlink() or not path.is_file() or path.read_bytes() != content:
+            raise SystemExit(f"Staged SVN icon differs from the release commit: {name}")
 
 
-def stage(root, version, files):
+def icon_targets(root, icons):
+    for name in icons:
+        mime = subprocess.check_output(["svn", "propget", "svn:mime-type", f"assets/{name}"], cwd=root, text=True)
+        if mime.strip() != "image/png":
+            raise SystemExit(f"Unexpected SVN MIME type for {name}.")
+    # An added parent must be committed with its children on the first release.
+    status = subprocess.check_output(["svn", "status", "--depth", "empty", "assets"], cwd=root, text=True)
+    if not status.strip():
+        return [f"assets/{name}" for name in icons]
+    if status.split() == ["A", "assets"] and {p.name for p in (root / "assets").iterdir()} == set(icons):
+        return ["assets"]
+    raise SystemExit("Unexpected changes to the SVN assets directory.")
+
+
+def stage(root, version, files, icons):
     root.mkdir()
     svn(root, "checkout", "--ignore-externals", "--depth", "immediates", SVN_URL, ".")
     svn(root, "update", "--ignore-externals", "--set-depth", "immediates", "tags")
@@ -104,19 +167,21 @@ def stage(root, version, files):
         path.write_bytes(content)
     svn(root, "add", "--force", "--no-ignore", "--no-auto-props", "trunk")
     svn(root, "copy", "trunk", tag)
-    check_trees(root, version, files)
+    stage_icons(root, icons)
+    check_trees(root, version, files, icons)
 
 
-def commit(root, version, files):
+def commit(root, version, files, icons):
     username = os.environ.pop("SVN_USERNAME", "")
     password = os.environ.pop("SVN_PASSWORD", "")
     if username != "julme" or not password:
         raise SystemExit("Missing or unexpected WordPress.org deployment credentials.")
-    check_trees(root, version, files)
+    check_trees(root, version, files, icons)
     url = subprocess.check_output(["svn", "info", "--show-item", "url"], cwd=root, text=True)
     if url.strip().rstrip("/") != SVN_URL:
         raise SystemExit("Unexpected SVN repository.")
-    svn(root, "commit", "trunk", f"tags/{version}", "-m", f"Release {SLUG} {version}",
+    targets = icon_targets(root, icons)
+    svn(root, "commit", "trunk", f"tags/{version}", *targets, "-m", f"Release {SLUG} {version}",
         "--username", username, "--password-from-stdin", password=password)
 
 
@@ -154,13 +219,15 @@ def main():
     temp = Path(os.environ["RUNNER_TEMP"])
     root = temp / "wordpress-org"
     if args.command == "check":
-        print(f"Stable release {version} matches the plugin and readme.")
+        release_icons(git_env)
+        print(f"Stable release {version} matches the plugin, readme and both directory icons.")
     elif args.command in ("stage", "commit"):
         files = tested_files(temp / "candidate", version, os.environ["TESTED_SHA256"])
+        icons = release_icons(git_env)
         if args.command == "stage":
-            stage(root, version, files)
+            stage(root, version, files, icons)
         else:
-            commit(root, version, files)
+            commit(root, version, files, icons)
     elif args.command == "recheck":
         recheck(event)
     else:

@@ -13,7 +13,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -50,6 +50,12 @@ class ReleaseTests(unittest.TestCase):
             path = self.source / name
             path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(package.ROOT / name, path)
+        self.icon_dir = self.source / ".wordpress-org"
+        self.icon_dir.mkdir()
+        self.icons = {}
+        for name in ("icon-128x128.png", "icon-256x256.png"):
+            self.icons[name] = (package.ROOT / ".wordpress-org" / name).read_bytes()
+            (self.icon_dir / name).write_bytes(self.icons[name])
         self.php = self.source / f"{wp.SLUG}.php"
         self.readme = self.source / "readme.txt"
         old = package.version(None)
@@ -87,6 +93,8 @@ class ReleaseTests(unittest.TestCase):
             f"languages/{wp.SLUG}-fr_FR.mo", f"languages/{wp.SLUG}-fr_FR.po", f"languages/{wp.SLUG}.pot",
         })
         self.assertFalse(any(name.startswith("languages/") for name in directory))
+        for files in (github, directory):
+            self.assertFalse(any(name.startswith(".wordpress-org/") or name.endswith(".png") for name in files))
         self.assertEqual({name for name in directory if directory[name] != github[name]},
                          {self.php.name, "readme.txt", "licenses/NOTICE.md"})
         self.assertIn(b"Domain Path: /languages", github[self.php.name])
@@ -98,6 +106,28 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn(b"language packs", directory["licenses/NOTICE.md"])
         self.assertEqual(self.zip.read_bytes(), package.build(wordpress_org=True))
         self.assertEqual(github, {name: (self.source / name).read_bytes() for name in package.FILES})
+
+    def test_only_matching_release_icons_are_accepted(self):
+        (self.icon_dir / "banner.png").write_bytes(b"unmanaged")
+        self.build()
+        self.assertEqual(wp.release_icons(os.environ), self.icons)
+        small = self.icon_dir / "icon-128x128.png"
+        data = self.icons[small.name]
+        for content, reason in (
+            (self.icons["icon-256x256.png"], "128x128 PNG"),
+            (data[:-12], "128x128 PNG"),
+            (b"x" * 1_000_001, "oversized"),
+            (data[:40] + b"changed" + data[47:], "differs from the release commit"),
+        ):
+            small.write_bytes(content)
+            with self.subTest(reason=reason), self.assertRaisesRegex(SystemExit, reason):
+                wp.release_icons(os.environ)
+        small.unlink()
+        with self.assertRaisesRegex(SystemExit, "Missing"):
+            wp.release_icons(os.environ)
+        small.symlink_to("icon-256x256.png")
+        with self.assertRaisesRegex(SystemExit, "unsafe"):
+            wp.release_icons(os.environ)
 
     def test_github_installer_cannot_be_deployed_even_if_renamed(self):
         self.build()
@@ -178,33 +208,57 @@ class ReleaseTests(unittest.TestCase):
         if command == "checkout":
             (root / "assets").mkdir()
             (root / "assets/banner.png").write_bytes(b"keep banner")
+            (root / "assets/icon-128x128.png").write_bytes(b"previous icon")
             (root / "tags/1.2.2").mkdir(parents=True)
             (root / "tags/1.2.2/old").write_bytes(b"keep old release")
             (root / "trunk").mkdir()
             (root / "trunk/stale").write_bytes(b"obsolete")
+        elif command == "mkdir":
+            (root / args[0]).mkdir()
         elif command == "delete":
             (root / args[0].removesuffix("@")).unlink()
         elif command == "copy":
             shutil.copytree(root / args[0], root / args[1])
-        elif command not in ("update", "add"):
+        elif command not in ("update", "add", "propset"):
             raise AssertionError(f"Unexpected SVN command {command}")
+
+    def commit_with_credentials(self, files):
+        with patch.dict(os.environ, SVN_USERNAME="julme", SVN_PASSWORD="dummy-fixture"):
+            wp.commit(self.root, VERSION, files, self.icons)
 
     def test_staged_trees_match_the_installer(self):
         self.build()
         files = wp.tested_files(self.candidate, wp.release_version(self.event), self.digest)
-        with patch.object(wp, "svn", side_effect=self.fake_svn):
-            wp.stage(self.root, VERSION, files)
+        with patch.object(wp, "svn", side_effect=self.fake_svn) as svn:
+            wp.stage(self.root, VERSION, files, self.icons)
+        svn.assert_any_call(self.root, "update", "--ignore-externals", "--set-depth", "immediates", "assets")
+        adds = [c for c in svn.call_args_list if c.args[1] == "add" and c.args[-1] != "trunk"]
+        self.assertEqual(adds, [
+            call(self.root, "add", "--no-ignore", "--no-auto-props", "assets/icon-256x256.png"),
+        ])
+        for name in self.icons:
+            svn.assert_any_call(self.root, "propset", "svn:mime-type", "image/png", f"assets/{name}")
         self.assertEqual(set(files), set(package.WORDPRESS_ORG_FILES))
         self.assertEqual(wp.tree(self.root / "trunk"), files)
         self.assertEqual(wp.tree(self.root / f"tags/{VERSION}"), files)
         self.assertEqual(wp.tree(self.root / "tags/1.2.2"), {"old": b"keep old release"})
-        self.assertEqual(wp.tree(self.root / "assets"), {"banner.png": b"keep banner"})
+        self.assertEqual(wp.tree(self.root / "assets"), {"banner.png": b"keep banner", **self.icons})
+
+    def test_unchanged_icons_do_not_require_svn_add(self):
+        assets = self.root / "assets"
+        assets.mkdir(parents=True)
+        for name, data in self.icons.items():
+            (assets / name).write_bytes(data)
+        with patch.object(wp, "svn", side_effect=self.fake_svn) as svn:
+            wp.stage_icons(self.root, self.icons)
+        self.assertEqual(wp.tree(assets), self.icons)
+        self.assertFalse(any(c.args[1] in ("add", "delete", "mkdir") for c in svn.call_args_list))
 
     def test_existing_or_newer_tag_blocks_staging(self):
         with patch.object(wp, "svn", side_effect=self.fake_svn):
             for value in ("1.2.2", "1.2.1"):
                 with self.assertRaises(SystemExit):
-                    wp.stage(self.temp / value, value, {})
+                    wp.stage(self.temp / value, value, {}, self.icons)
 
     def test_first_release_with_empty_trunk_and_tags(self):
         def empty_repo(root, command, *args):
@@ -216,24 +270,77 @@ class ReleaseTests(unittest.TestCase):
 
         self.build()
         files = wp.tested_files(self.candidate, VERSION, self.digest)
-        with patch.object(wp, "svn", side_effect=empty_repo):
-            wp.stage(self.root, VERSION, files)
+        with patch.object(wp, "svn", side_effect=empty_repo) as svn:
+            wp.stage(self.root, VERSION, files, self.icons)
+        svn.assert_any_call(self.root, "mkdir", "assets")
+        self.assertEqual(wp.tree(self.root / "assets"), self.icons)
+        for name in self.icons:
+            svn.assert_any_call(self.root, "add", "--no-ignore", "--no-auto-props", f"assets/{name}")
         self.assertEqual(wp.tree(self.root / f"tags/{VERSION}"), files)
+        replies = [wp.SVN_URL, "image/png", "image/png", "A       assets\n"]
+        with patch.object(subprocess, "check_output", side_effect=replies), patch.object(wp, "svn") as svn:
+            self.commit_with_credentials(files)
+            svn.assert_called_once()
+            self.assertEqual(svn.call_args.args[1:6], ("commit", "trunk", f"tags/{VERSION}", "assets", "-m"))
+
+    def test_unsafe_asset_paths_are_rejected_before_writing(self):
+        assets = self.root / "assets"
+        self.root.mkdir()
+        assets.symlink_to(self.icon_dir, target_is_directory=True)
+        with patch.object(wp, "svn", side_effect=self.fake_svn):
+            with self.assertRaisesRegex(SystemExit, "Unsafe SVN assets"):
+                wp.stage_icons(self.root, self.icons)
+            assets.unlink()
+            assets.mkdir()
+            victim = assets / "banner.png"
+            victim.write_bytes(b"keep banner")
+            (assets / "icon-128x128.png").symlink_to(victim)
+            with self.assertRaisesRegex(SystemExit, "Unsafe SVN icon"):
+                wp.stage_icons(self.root, self.icons)
+            self.assertEqual(victim.read_bytes(), b"keep banner")
+
+    def test_icon_changes_block_commit(self):
+        self.build()
+        files = wp.tested_files(self.candidate, VERSION, self.digest)
+        with patch.object(wp, "svn", side_effect=self.fake_svn):
+            wp.stage(self.root, VERSION, files, self.icons)
+        icon = self.root / "assets/icon-256x256.png"
+        with patch.object(wp, "svn") as svn:
+            for content in (b"changed", None):
+                if content is None:
+                    icon.unlink()
+                else:
+                    icon.write_bytes(content)
+                with self.subTest(content=content), self.assertRaisesRegex(SystemExit, "Staged SVN icon"):
+                    self.commit_with_credentials(files)
+            svn.assert_not_called()
+
+    def test_wrong_mime_type_or_extra_files_in_new_assets_block_commit(self):
+        self.build()
+        files = wp.tested_files(self.candidate, VERSION, self.digest)
+        with patch.object(wp, "svn", side_effect=self.fake_svn):
+            wp.stage(self.root, VERSION, files, self.icons)
+        for replies, reason in (
+            ([wp.SVN_URL, "application/octet-stream"], "MIME type"),
+            ([wp.SVN_URL, "image/png", "image/png", "A       assets\n"], "Unexpected changes"),
+        ):
+            with patch.object(subprocess, "check_output", side_effect=replies), patch.object(wp, "svn") as svn:
+                with self.subTest(reason=reason), self.assertRaisesRegex(SystemExit, reason):
+                    self.commit_with_credentials(files)
+                svn.assert_not_called()
 
     def test_changed_tree_or_wrong_destination_blocks_commit(self):
         files = {"name": b"expected"}
         with patch.object(wp, "svn", side_effect=self.fake_svn):
-            wp.stage(self.root, VERSION, files)
+            wp.stage(self.root, VERSION, files, self.icons)
         with patch.object(subprocess, "run") as run, patch.object(subprocess, "check_output", return_value="other"):
             with self.assertRaises(SystemExit):
-                wp.commit(self.root, VERSION, files)
-            with patch.dict(os.environ, SVN_USERNAME="julme", SVN_PASSWORD="dummy-fixture"):
-                with self.assertRaisesRegex(SystemExit, "Unexpected SVN repository"):
-                    wp.commit(self.root, VERSION, files)
+                wp.commit(self.root, VERSION, files, self.icons)
+            with self.assertRaisesRegex(SystemExit, "Unexpected SVN repository"):
+                self.commit_with_credentials(files)
             (self.root / "trunk/name").write_bytes(b"changed")
-            with patch.dict(os.environ, SVN_USERNAME="julme", SVN_PASSWORD="dummy-fixture"):
-                with self.assertRaisesRegex(SystemExit, "trees differ"):
-                    wp.commit(self.root, VERSION, files)
+            with self.assertRaisesRegex(SystemExit, "trees differ"):
+                self.commit_with_credentials(files)
             run.assert_not_called()
 
     def test_release_commands_and_password_on_stdin(self):
@@ -247,12 +354,22 @@ class ReleaseTests(unittest.TestCase):
             if args[:2] == ["git", "rev-parse"]:
                 self.assertNotIn("SVN_PASSWORD", kwargs["env"])
                 return sha
+            if args[:2] == ["git", "show"]:
+                self.assertNotIn("SVN_PASSWORD", kwargs["env"])
+                self.assertNotIn("SVN_USERNAME", kwargs["env"])
+                self.assertTrue(args[2].startswith("HEAD:.wordpress-org/"))
+                return self.icons[args[2].split("/")[-1]]
             if args[:2] == ["git", "ls-remote"]:
                 return f"{sha}\trefs/tags/{TAG}\n"
             if args[:2] == ["gh", "api"]:
                 return json.dumps(self.event["release"])
             if args[:2] == ["svn", "info"]:
                 return wp.SVN_URL
+            if args[:3] == ["svn", "propget", "svn:mime-type"]:
+                self.assertIn(args[3], [f"assets/{name}" for name in self.icons])
+                return "image/png\n"
+            if args == ["svn", "status", "--depth", "empty", "assets"]:
+                return ""
             raise AssertionError(f"Unexpected command {args[0]}")
 
         def command(name):
@@ -271,7 +388,9 @@ class ReleaseTests(unittest.TestCase):
                 command("verify")
             run.assert_called_once()
             argv = run.call_args.args[0]
-            self.assertEqual(argv[:4], ["svn", "commit", "trunk", f"tags/{VERSION}"])
+            self.assertEqual(argv[:argv.index("-m")], [
+                "svn", "commit", "trunk", f"tags/{VERSION}", "assets/icon-128x128.png", "assets/icon-256x256.png",
+            ])
             self.assertIn("--password-from-stdin", argv)
             self.assertIn("--no-auth-cache", argv)
             self.assertNotIn("dummy-fixture", argv)

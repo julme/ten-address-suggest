@@ -37,7 +37,7 @@ The jobs exercise the REST endpoints with WP-CLI and run Chrome against the Chec
 
 ## Publish a stable release to WordPress.org
 
-The [WordPress.org workflow](.github/workflows/wordpress-org.yml) requests a separate installer when a stable GitHub release tagged `vX.Y.Z` is published. All four checkout configurations test the WordPress.org ZIP, which uses language packs. The GitHub installer keeps the bundled French translation. A successful run stages the exact tested files in SVN, creates a new version tag and checks the public directory. GitHub pre-releases are excluded. The [release guide](docs/wordpress-org.md) covers the protected environment, offline rehearsal, confirmation emails and delayed directory updates.
+The [WordPress.org workflow](.github/workflows/wordpress-org.yml) requests a separate installer when a stable GitHub release tagged `vX.Y.Z` is published. All four checkout configurations test the WordPress.org ZIP, which uses language packs. The GitHub installer keeps the bundled French translation. After approval, one SVN commit updates `trunk/` with the tested files, creates the version tag and publishes the [128 px](.wordpress-org/icon-128x128.png) and [256 px](.wordpress-org/icon-256x256.png) icons in the top-level `assets/` directory. Both installers exclude these images. The workflow then checks the version in the public directory. GitHub pre-releases are excluded. The [release guide](docs/wordpress-org.md) covers the protected environment, offline rehearsal, confirmation emails and delayed directory updates.
 
 ## How it works
 

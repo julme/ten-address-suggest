@@ -19,8 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Require a stable tag matching the plugin and readme
+      - name: Check the stable tag, plugin version, readme and both .wordpress-org icons
         run: python3 -B tools/wordpress_org.py check
 
   checks:
@@ -41,6 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Require both outputs from the successful installer job
         env:
@@ -60,7 +62,7 @@ jobs:
             sudo apt-get install -y --no-install-recommends subversion
           fi
           svn --version --quiet
-      - name: Verify the tested WordPress.org ZIP and prepare trunk and a new SVN tag
+      - name: Verify the tested ZIP and stage trunk, the new tag and both directory icons
         env:
           TESTED_SHA256: ${{ needs.checks.outputs.sha256 }}
         run: python3 -B tools/wordpress_org.py stage
@@ -68,7 +70,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -B tools/wordpress_org.py recheck
-      - name: Commit trunk and the new tag together
+      - name: Recheck and commit trunk, the new tag and both icons in SVN assets/
         env:
           TESTED_SHA256: ${{ needs.checks.outputs.sha256 }}
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
