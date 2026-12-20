@@ -26,6 +26,7 @@ From a clean checkout, run the standalone checks and build the installer with PH
 php tests/address-mapping.php
 node --test tests/provider.test.cjs
 python3 -B tests/test_wordpress_org.py -v
+python3 -B tests/test_release.py -v
 python3 tools/package.py build
 ```
 
@@ -38,6 +39,8 @@ The jobs exercise the REST endpoints with WP-CLI and run Chrome against the Chec
 **Review upstream releases** checks GitHub’s current stable release for WooCommerce and WooPayments daily at 06:17 UTC and on manual runs from the default branch. For each newly detected version it compares the tag with the reviewed commit, saves the changed paths, focused diff and provider references, runs the checks and opens a review issue with the result. Closed issues count as reported. Use **Check and package** to retest the same versions. Update the reviewed commits in `tools/upstream.py` only after documenting the disposition of the relevant changes. [Review workflow](.github/workflows/upstream.yml) · [Reviewed sources](licenses/NOTICE.md)
 
 ## Publish a stable release to WordPress.org
+
+Maintainers can [preview and publish a routine update](docs/wordpress-org.md#routine-updates) with one local command. The default preview is offline. Publication requires an explicit option and a separate manual review by `julme` in GitHub. Interrupted releases can be verified without repeating publication.
 
 The [WordPress.org workflow](.github/workflows/wordpress-org.yml) requests a separate installer when a stable GitHub release tagged `vX.Y.Z` is published. All four checkout configurations test the WordPress.org ZIP, which uses language packs. The GitHub installer keeps the bundled French translation. After approval, one SVN commit updates `trunk/` with the tested files, creates the version tag and publishes the [128 px](.wordpress-org/icon-128x128.png) and [256 px](.wordpress-org/icon-256x256.png) icons in the top-level `assets/` directory. Both installers exclude these images. The workflow then checks the version in the public directory. GitHub pre-releases are excluded. The [release guide](docs/wordpress-org.md) covers the protected environment, offline rehearsal, confirmation emails and delayed directory updates.
 
