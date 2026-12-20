@@ -76,12 +76,25 @@ async function suggestion(page, type, query, expected) {
     return option;
 }
 
+async function selectBlockBilling(page, option, expected) {
+    await option.click();
+    const postcode = field(page, 'billing', 'postcode');
+    await expect(postcode).toHaveValue(expected.postcode);
+
+    // Blocks can try to sync the US state before the new address clears validation.
+    // Leaving the postcode then flushes the pending changes through WooCommerce itself.
+    await expect.poll(() => page.evaluate(keys => {
+        const validation = window.wp.data.select('wc/store/validation');
+        return keys.filter(key => validation.getValidationError(`billing_${key}`));
+    }, Object.keys(expected)), { message: 'Invalid billing fields after address selection' }).toEqual([]);
+    await postcode.press('Tab');
+}
+
 async function suggest(page, type, query, expected) {
     await prepareAddress(page, type, expected);
     const option = await suggestion(page, type, query, expected);
     if (!classic && type === 'billing') {
-        // Wait for Blocks to finish recalculating the cart after a cross-border selection.
-        // The form already shows the new values while the Store API update is pending.
+        // Listen before the click so we catch both immediate and focusout updates.
         const [updated] = await Promise.all([
             page.waitForResponse(response => {
                 if (!/\/wc\/store\/v1\/(batch|cart\/update-customer)(?:\?|$)/.test(response.url())) return false;
@@ -91,7 +104,7 @@ async function suggest(page, type, query, expected) {
                 const updates = data.requests ? data.requests.map(item => item.body) : [data];
                 return updates.some(body => body?.billing_address?.postcode === expected.postcode);
             }, { timeout: 15000 }),
-            option.click(),
+            selectBlockBilling(page, option, expected),
         ]);
         expect(updated.ok()).toBe(true);
         const cart = await updated.json();
