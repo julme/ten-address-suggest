@@ -1,0 +1,156 @@
+# Translation of Plugins - ten-address-suggest - Stable Readme (latest release) in Japanese
+# This file is distributed under the same license as the Plugins - ten-address-suggest - Stable Readme (latest release) package.
+# Local translation for review. Source text from the WordPress.org 1.0.1 readme.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-12-20 21:10+0000\n"
+"Last-Translator: Codex (AI-assisted translation)\n"
+"Language-Team: Japanese\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ja\n"
+"Project-Id-Version: Plugins - ten-address-suggest - Stable Readme (latest release)\n"
+
+#. Short description.
+#, gp-priority: high
+msgid "Suggest billing and shipping addresses at WooCommerce checkout with your own Google Places API key."
+msgstr "ご自身の Google Places API キーを使って、WooCommerce の購入手続き画面に請求先とお届け先の住所候補を表示します。"
+
+#. Plugin name.
+#, gp-priority: high
+msgid "ten-address-suggest"
+msgstr "ten-address-suggest"
+
+#. Found in faq paragraph.
+msgid "Clear Address autocomplete in WooCommerce &gt; Settings &gt; General to disable suggestions across the store. To stop only this provider, remove the saved key under Address suggestions or deactivate the plugin."
+msgstr "ストア全体で候補の表示を停止するには、WooCommerce &gt; 設定 &gt; 一般 で「住所の自動補完」のチェックを外してください。このプロバイダーだけを停止するには、「住所候補」で保存済みのキーを削除するか、プラグインを無効化してください。"
+
+#. Found in faq paragraph.
+msgid "No. If WooPayments is active, this plugin suppresses its address provider while a key is saved and address autocomplete is enabled. Your payment settings stay unchanged."
+msgstr "いいえ。WooPayments が有効な場合、キーが保存され、住所の自動補完が有効になっている間は、このプラグインが WooPayments の住所プロバイダーを停止します。支払い設定は変わりません。"
+
+#. Found in faq header.
+msgid "How do I turn off suggestions?"
+msgstr "住所候補の表示を停止するにはどうすればよいですか？"
+
+#. Found in faq header.
+msgid "Is WooPayments required?"
+msgstr "WooPayments は必要ですか？"
+
+#. Found in installation list item.
+msgid "On an HTTPS test checkout, select a country and type at least three characters of a street address. Check the billing and shipping addresses on a test order."
+msgstr "テストサイトの購入手続き画面を HTTPS で開きます。国を選択し、住所を3文字以上入力します。テスト注文を行い、請求先住所とお届け先住所を確認してください。"
+
+#. Found in installation list item.
+msgid "Open WooCommerce &gt; Settings &gt; General, turn on Address autocomplete and save. Select ten-address-suggest if the preferred provider selector appears."
+msgstr "WooCommerce &gt; 設定 &gt; 一般 を開き、「住所の自動補完」を有効にして変更を保存します。優先プロバイダーの選択欄が表示された場合は、ten-address-suggest を選択してください。"
+
+#. Found in installation list item.
+msgid "Save the key under WooCommerce &gt; Settings &gt; Address suggestions. Review the external service disclosure below before enabling suggestions."
+msgstr "WooCommerce &gt; 設定 &gt; 住所候補 でキーを保存します。候補の表示を有効にする前に、下の「外部サービス」をお読みください。"
+
+#. Found in installation list item.
+msgid "Enable Places API (New) in your Google Cloud project. Restrict a server key to that API and, where possible, to your server's fixed outbound IP addresses."
+msgstr "Google Cloud プロジェクトで Places API (New) を有効にします。サーバー用キーの使用をこの API に限定し、可能であればサーバーの送信元固定 IP アドレスにも制限してください。"
+
+#. Found in installation list item.
+msgid "Install and activate WooCommerce 10.3 or later, then install and activate ten-address-suggest."
+msgstr "WooCommerce 10.3 以降をインストールして有効化し、続いて ten-address-suggest をインストールして有効化します。"
+
+#. Found in description paragraph.
+msgid "The WooPayments address provider by Automattic was the architectural reference for this independent implementation of the WooCommerce provider interface. Original project materials are licensed under GPL-3.0-or-later. The installer includes the readable sources, LICENSE and licenses/NOTICE.md. <a href=\"https://github.com/julme/ten-address-suggest/tree/v1.0.1\">Version 1.0.1 source</a>"
+msgstr "Automattic が開発した WooPayments の住所プロバイダーの設計を参考に、WooCommerce のプロバイダーインターフェースを独自に実装しました。このプロジェクト独自の成果物には GPL-3.0-or-later が適用されます。インストールパッケージには、可読形式のソースコードと LICENSE、licenses/NOTICE.md が含まれます。<a href=\"https://github.com/julme/ten-address-suggest/tree/v1.0.1\">バージョン 1.0.1 のソースコード</a>"
+
+#. Found in description paragraph.
+msgid "WordPress authenticates each request to Google with the server key. The key stays out of the shopper's browser. The suggestion list includes Google Maps attribution. Explain these transfers in your store's privacy disclosures and link to the applicable terms and privacy policy."
+msgstr "WordPress はサーバー用キーを使って Google への各リクエストを認証します。キーは購入者のブラウザーには送信されません。候補一覧には提供元として Google Maps が表示されます。ストアのプライバシーに関する説明にこうしたデータの送信について明記し、該当する利用規約とプライバシーポリシーへのリンクを掲載してください。"
+
+#. Found in description paragraph.
+msgid "This plugin uses Google Places API (New) to suggest and complete addresses. Requests start only after a store administrator saves a key and enables WooCommerce address autocomplete. They can occur before a shopper places an order."
+msgstr "このプラグインは Google Places API (New) を使って住所候補を表示し、住所を補完します。リクエストの送信は、ストア管理者がキーを保存し、WooCommerce の住所の自動補完を有効にしてから始まります。購入者が注文を確定する前に送信されることがあります。"
+
+#. Found in description paragraph.
+msgid "WooCommerce 10.3 or later provides the suggestion list and saves the address with the order. WordPress manages translations for the directory version through language packs. You need a Google Cloud project with billing and Places API (New) enabled. Google bills your project directly for usage."
+msgstr "WooCommerce 10.3 以降が候補一覧を表示し、注文とともに住所を保存します。ディレクトリ掲載版の翻訳は、WordPress が言語パックで管理します。課金と Places API (New) を有効にした Google Cloud プロジェクトが必要です。Google は利用料金をそのプロジェクトに直接請求します。"
+
+#. Found in description paragraph.
+msgid "ten-address-suggest adds Google Places suggestions to the address fields in the WooCommerce Checkout block and classic checkout. Shoppers can choose a match, keep a previously entered apartment or unit, edit the suggested address or finish typing it by hand. If a lookup fails, they can continue with manual entry."
+msgstr "ten-address-suggest は WooCommerce の購入手続きブロックと従来の購入手続き画面の住所欄に Google Places の候補を表示します。購入者は候補から住所を選び、入力済みの部屋番号などを残したまま、候補を編集したり住所の続きを手動で入力したりできます。検索に失敗しても手動入力を続けられます。"
+
+#. Found in description list item.
+msgid "<a href=\"https://policies.google.com/privacy\">Google privacy policy</a>"
+msgstr "<a href=\"https://policies.google.com/privacy\">Google プライバシーポリシー</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://cloud.google.com/terms/maps-platform/eea\">Google Maps Platform EEA terms</a>"
+msgstr "<a href=\"https://cloud.google.com/terms/maps-platform/eea\">欧州経済領域向け Google Maps Platform 利用規約</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://cloud.google.com/maps-platform/terms\">Google Maps Platform terms</a>"
+msgstr "<a href=\"https://cloud.google.com/maps-platform/terms\">Google Maps Platform 利用規約</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://developers.google.com/maps/documentation/places/web-service/policies\">Places policies and attribution</a>"
+msgstr "<a href=\"https://developers.google.com/maps/documentation/places/web-service/policies\">Places のポリシーと帰属表示</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://developers.google.com/maps/documentation/places/web-service/overview\">Places API (New)</a>"
+msgstr "<a href=\"https://developers.google.com/maps/documentation/places/web-service/overview\">Places API (New) の概要</a>"
+
+#. Found in description list item.
+msgid "When the shopper selects a suggestion, WordPress sends the place ID, language and the same token to Google Place Details (New) to request address components."
+msgstr "購入者が候補を選ぶと、WordPress は住所の構成要素を取得するため、場所の ID、言語、同じセッショントークンを Google Place Details (New) に送信します。"
+
+#. Found in description list item.
+msgid "When the shopper types at least three characters in a supported address field, WordPress sends the address fragment, selected country, language and a temporary session token to Google Autocomplete (New) for matching suggestions."
+msgstr "購入者が対応する住所欄に3文字以上入力すると、WordPress は候補を取得するため、入力済みの住所の一部、選択した国、言語、一時的なセッショントークンを Google Autocomplete (New) に送信します。"
+
+#. Found in description header.
+msgid "Credits and license"
+msgstr "謝辞とライセンス"
+
+#. Found in description header.
+msgid "External services"
+msgstr "外部サービス"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Initial testing release with the checkout provider, server-side Google requests, settings page and French translation."
+msgstr "購入手続き用の住所プロバイダー、サーバーから Google へのリクエスト、設定画面、フランス語訳を含む最初のテスト版です。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Preserve manually entered billing and shipping details when an address selection fails or becomes outdated. This prevents a JavaScript error in the Checkout block and keeps classic checkout fields editable."
+msgstr "住所の選択に失敗した場合や選択内容が古くなった場合も、手動で入力した請求先とお届け先の情報を保持します。これにより、購入手続きブロックでの JavaScript エラーを防ぎ、従来の購入手続き画面でも入力欄を引き続き編集できます。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Use WordPress language packs for the directory version and update the service disclosures and source notices."
+msgstr "ディレクトリ掲載版で WordPress の言語パックを使用するようにし、外部サービスに関する説明とソースコードの注記を更新しました。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Validate the connecting IP address and count equivalent IPv6 addresses together. Prepare the rate limit table identifier in both database writes."
+msgstr "接続元の IP アドレスを検証し、同じ IPv6 アドレスの異なる表記をまとめて集計します。データベースへの2つの書き込み処理で、リクエスト数を制限するテーブルの識別子をパラメーターとして渡すようにしました。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Validate the entire Google Places key before saving it. Invalid input leaves the existing key unchanged."
+msgstr "保存前に Google Places キー全体を検証します。入力が無効な場合は既存のキーを変更しません。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Stores updating from 0.1.2 keep their saved settings and checkout behavior. Compatibility testing now covers WooCommerce 11.4."
+msgstr "0.1.2 から更新しても、保存済みの設定や購入手続きの動作は変わりません。互換性テストの対象に WooCommerce 11.4 を追加しました。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "First stable release for WordPress.org. Shoppers can choose a billing or shipping address from Google Places suggestions in the WooCommerce Checkout block and classic checkout."
+msgstr "WordPress.org 向けの最初の安定版です。WooCommerce の購入手続きブロックと従来の購入手続き画面で、購入者は Google Places の候補から請求先住所やお届け先住所を選べます。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Add 25 more locales to the plugin and readme translation sources. WordPress.org uses language packs."
+msgstr "プラグインと readme の翻訳ソースに新たに25のロケールを追加しました。WordPress.org では言語パックを使用します。"

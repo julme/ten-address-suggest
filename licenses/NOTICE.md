@@ -2,11 +2,13 @@
 
 ## ten-address-suggest
 
-The original PHP, JavaScript, translations, tests, maintenance script and documentation in this project are licensed under the GNU General Public License, version 3 or any later version (`GPL-3.0-or-later`). The installer contains the readable PHP and JavaScript sources and the French catalog source. The v1.0.0 tag also includes the tests and packaging instructions. [License text](../LICENSE) · [Version 1.0.0 source](https://github.com/julme/ten-address-suggest/tree/v1.0.0) · [Updated 0.1.0 installer source](https://github.com/julme/ten-address-suggest/tree/8904337f9062b8505f427906d22f0386937206f2)
+The original PHP, JavaScript, translations, tests, maintenance script and documentation in this project are licensed under the GNU General Public License, version 3 or any later version (`GPL-3.0-or-later`). The installer contains the readable PHP and JavaScript sources and the translation sources for all bundled locales. The v1.0.0 tag also includes the tests and packaging instructions. [License text](../LICENSE) · [Version 1.0.0 source](https://github.com/julme/ten-address-suggest/tree/v1.0.0) · [Updated 0.1.0 installer source](https://github.com/julme/ten-address-suggest/tree/8904337f9062b8505f427906d22f0386937206f2)
 
 ## WooPayments
 
 Automattic’s WooPayments address provider was the architectural reference for this extension. The reviewed revision is `3b719037759dd9a9b7f1797c12d51f469551c6d6`, whose plugin header identifies version **11.3.0** and declares **GPLv3 or later**. The registration hook and provider class informed the design. This project implements its own provider registration, server-side Google requests and checkout adapter. [WooPayments plugin header](https://github.com/Automattic/woocommerce-payments/blob/3b719037759dd9a9b7f1797c12d51f469551c6d6/woocommerce-payments.php) · [Registration](https://github.com/Automattic/woocommerce-payments/blob/3b719037759dd9a9b7f1797c12d51f469551c6d6/includes/class-wc-payments.php) · [Address provider](https://github.com/Automattic/woocommerce-payments/blob/3b719037759dd9a9b7f1797c12d51f469551c6d6/includes/class-wc-payments-address-provider.php)
+
+The [plugin catalogs](https://github.com/julme/ten-address-suggest/tree/main/languages) and [directory readme translations](https://github.com/julme/ten-address-suggest/tree/main/docs/translations) use terminology from the WooPayments and WooCommerce translation communities on WordPress.org. The project translates its own messages. The PO files identify the source locales.
 
 The distributed file copied from that revision is the GPL version 3 license text. The local `LICENSE` matches the upstream `license.txt` byte for byte and retains the Free Software Foundation’s copyright and copying notice for the license document. [Upstream license text](https://github.com/Automattic/woocommerce-payments/blob/3b719037759dd9a9b7f1797c12d51f469551c6d6/license.txt)
 

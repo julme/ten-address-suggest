@@ -1,0 +1,156 @@
+# Translation of Plugins - ten-address-suggest - Stable Readme (latest release) in Lao
+# This file is distributed under the same license as the Plugins - ten-address-suggest - Stable Readme (latest release) package.
+# Local translation for review. Source text from the WordPress.org 1.0.1 readme.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-12-20 21:10+0000\n"
+"Last-Translator: Codex (AI-assisted translation)\n"
+"Language-Team: Lao\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: lo\n"
+"Project-Id-Version: Plugins - ten-address-suggest - Stable Readme (latest release)\n"
+
+#. Short description.
+#, gp-priority: high
+msgid "Suggest billing and shipping addresses at WooCommerce checkout with your own Google Places API key."
+msgstr "ແນະນຳທີ່ຢູ່ແຈ້ງຊຳລະເງິນ ແລະ ຈັດສົ່ງໃນໜ້າຊຳລະເງິນ WooCommerce ດ້ວຍກະແຈ API ຂອງ Google Places ຂອງທ່ານເອງ."
+
+#. Plugin name.
+#, gp-priority: high
+msgid "ten-address-suggest"
+msgstr "ten-address-suggest"
+
+#. Found in faq paragraph.
+msgid "Clear Address autocomplete in WooCommerce &gt; Settings &gt; General to disable suggestions across the store. To stop only this provider, remove the saved key under Address suggestions or deactivate the plugin."
+msgstr "ຫາກຕ້ອງການປິດຄຳແນະນຳທົ່ວຮ້ານ ໃຫ້ໄປທີ່ WooCommerce &gt; ຕັ້ງຄ່າ &gt; ທົ່ວໄປ ແລ້ວເອົາເຄື່ອງໝາຍຖືກອອກຈາກ “ການຕື່ມທີ່ຢູ່ອັດຕະໂນມັດ”. ຫາກຕ້ອງການປິດສະເພາະຜູ້ໃຫ້ບໍລິການນີ້ ໃຫ້ລຶບກະແຈທີ່ບັນທຶກໄວ້ໃນ “ຄຳແນະນຳທີ່ຢູ່” ຫຼື ປິດໃຊ້ງານປລັກອິນ."
+
+#. Found in faq paragraph.
+msgid "No. If WooPayments is active, this plugin suppresses its address provider while a key is saved and address autocomplete is enabled. Your payment settings stay unchanged."
+msgstr "ບໍ່ຈຳເປັນ. ຖ້າເປີດໃຊ້ WooPayments ຢູ່ ປລັກອິນນີ້ຈະປິດບໍລິການແນະນຳທີ່ຢູ່ຂອງ WooPayments ໃນຂະນະທີ່ມີກະແຈບັນທຶກໄວ້ ແລະ ເປີດໃຊ້ການຕື່ມທີ່ຢູ່ອັດຕະໂນມັດ. ການຕັ້ງຄ່າການຊຳລະເງິນຂອງທ່ານຈະບໍ່ປ່ຽນແປງ."
+
+#. Found in faq header.
+msgid "How do I turn off suggestions?"
+msgstr "ປິດຄຳແນະນຳໄດ້ແນວໃດ?"
+
+#. Found in faq header.
+msgid "Is WooPayments required?"
+msgstr "ຈຳເປັນຕ້ອງໃຊ້ WooPayments ບໍ?"
+
+#. Found in installation list item.
+msgid "On an HTTPS test checkout, select a country and type at least three characters of a street address. Check the billing and shipping addresses on a test order."
+msgstr "ເປີດໜ້າຊຳລະເງິນຂອງເວັບໄຊທົດສອບຜ່ານ HTTPS. ເລືອກປະເທດ ແລະ ພິມທີ່ຢູ່ຢ່າງໜ້ອຍສາມຕົວອັກສອນ. ລອງສັ່ງຊື້ ແລ້ວກວດເບິ່ງທີ່ຢູ່ແຈ້ງຊຳລະເງິນ ແລະ ທີ່ຢູ່ຈັດສົ່ງໃນຄຳສັ່ງຊື້ທົດສອບ."
+
+#. Found in installation list item.
+msgid "Open WooCommerce &gt; Settings &gt; General, turn on Address autocomplete and save. Select ten-address-suggest if the preferred provider selector appears."
+msgstr "ໄປທີ່ WooCommerce &gt; ຕັ້ງຄ່າ &gt; ທົ່ວໄປ ເປີດໃຊ້ “ການຕື່ມທີ່ຢູ່ອັດຕະໂນມັດ” ແລ້ວບັນທຶກ. ຖ້າມີຕົວເລືອກຜູ້ໃຫ້ບໍລິການທີ່ຕ້ອງການ ໃຫ້ເລືອກ ten-address-suggest."
+
+#. Found in installation list item.
+msgid "Save the key under WooCommerce &gt; Settings &gt; Address suggestions. Review the external service disclosure below before enabling suggestions."
+msgstr "ບັນທຶກກະແຈໄວ້ທີ່ WooCommerce &gt; ຕັ້ງຄ່າ &gt; ຄຳແນະນຳທີ່ຢູ່. ກ່ອນເປີດໃຊ້ຄຳແນະນຳ ໃຫ້ອ່ານຫົວຂໍ້ “ບໍລິການພາຍນອກ” ດ້ານລຸ່ມ."
+
+#. Found in installation list item.
+msgid "Enable Places API (New) in your Google Cloud project. Restrict a server key to that API and, where possible, to your server's fixed outbound IP addresses."
+msgstr "ເປີດໃຊ້ Places API (New) ໃນໂຄງການ Google Cloud ຂອງທ່ານ. ຈຳກັດກະແຈເຊີບເວີໃຫ້ໃຊ້ໄດ້ກັບ API ນີ້ເທົ່ານັ້ນ ແລະ ຖ້າເປັນໄປໄດ້ ໃຫ້ຈຳກັດໄວ້ສະເພາະທີ່ຢູ່ IP ຂາອອກແບບຄົງທີ່ຂອງເຊີບເວີ."
+
+#. Found in installation list item.
+msgid "Install and activate WooCommerce 10.3 or later, then install and activate ten-address-suggest."
+msgstr "ຕິດຕັ້ງ ແລະ ເປີດໃຊ້ WooCommerce ລຸ້ນ 10.3 ຫຼື ໃໝ່ກວ່າ ຈາກນັ້ນຕິດຕັ້ງ ແລະ ເປີດໃຊ້ ten-address-suggest."
+
+#. Found in description paragraph.
+msgid "The WooPayments address provider by Automattic was the architectural reference for this independent implementation of the WooCommerce provider interface. Original project materials are licensed under GPL-3.0-or-later. The installer includes the readable sources, LICENSE and licenses/NOTICE.md. <a href=\"https://github.com/julme/ten-address-suggest/tree/v1.0.1\">Version 1.0.1 source</a>"
+msgstr "ບໍລິການແນະນຳທີ່ຢູ່ຂອງ WooPayments ທີ່ພັດທະນາໂດຍ Automattic ເປັນຕົ້ນແບບໃນການອອກແບບລະບົບນີ້ ເຊິ່ງພັດທະນາຂຶ້ນຢ່າງເປັນເອກະລາດຕາມສ່ວນເຊື່ອມຕໍ່ສຳລັບຜູ້ໃຫ້ບໍລິການຂອງ WooCommerce. ຜົນງານຕົ້ນສະບັບຂອງໂຄງການຢູ່ພາຍໃຕ້ສັນຍາອະນຸຍາດ GPL-3.0-or-later. ຊຸດຕິດຕັ້ງມີຊອດໂຄດທີ່ອ່ານໄດ້ ແລະ ໄຟລ໌ LICENSE ກັບ licenses/NOTICE.md. <a href=\"https://github.com/julme/ten-address-suggest/tree/v1.0.1\">ຊອດໂຄດລຸ້ນ 1.0.1</a>"
+
+#. Found in description paragraph.
+msgid "WordPress authenticates each request to Google with the server key. The key stays out of the shopper's browser. The suggestion list includes Google Maps attribution. Explain these transfers in your store's privacy disclosures and link to the applicable terms and privacy policy."
+msgstr "WordPress ໃຊ້ກະແຈເຊີບເວີເພື່ອຢືນຢັນທຸກຄຳຂໍທີ່ສົ່ງໄປຫາ Google. ກະແຈຈະບໍ່ຖືກສົ່ງໄປຫາບຣາວເຊີຂອງລູກຄ້າ. ລາຍການຄຳແນະນຳຈະລະບຸ Google Maps ເປັນແຫຼ່ງຂໍ້ມູນ. ໃຫ້ອະທິບາຍການໂອນຂໍ້ມູນນີ້ໃນແຈ້ງການຄວາມເປັນສ່ວນຕົວຂອງຮ້ານ ແລະ ໃສ່ລິ້ງໄປຫາຂໍ້ກຳນົດ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວທີ່ກ່ຽວຂ້ອງ."
+
+#. Found in description paragraph.
+msgid "This plugin uses Google Places API (New) to suggest and complete addresses. Requests start only after a store administrator saves a key and enables WooCommerce address autocomplete. They can occur before a shopper places an order."
+msgstr "ປລັກອິນນີ້ໃຊ້ Google Places API (New) ເພື່ອແນະນຳ ແລະ ຕື່ມທີ່ຢູ່ໃຫ້ຄົບ. ການສົ່ງຄຳຂໍຈະເລີ່ມຫຼັງຈາກຜູ້ດູແລຮ້ານບັນທຶກກະແຈ ແລະ ເປີດໃຊ້ການຕື່ມທີ່ຢູ່ອັດຕະໂນມັດໃນ WooCommerce ແລ້ວເທົ່ານັ້ນ. ຄຳຂໍອາດຖືກສົ່ງກ່ອນທີ່ລູກຄ້າຈະສັ່ງຊື້."
+
+#. Found in description paragraph.
+msgid "WooCommerce 10.3 or later provides the suggestion list and saves the address with the order. WordPress manages translations for the directory version through language packs. You need a Google Cloud project with billing and Places API (New) enabled. Google bills your project directly for usage."
+msgstr "WooCommerce ລຸ້ນ 10.3 ຂຶ້ນໄປສະແດງລາຍການຄຳແນະນຳ ແລະ ບັນທຶກທີ່ຢູ່ພ້ອມກັບຄຳສັ່ງຊື້. WordPress ຈັດການຄຳແປຂອງລຸ້ນໃນຄັງປລັກອິນຜ່ານຊຸດພາສາ. ທ່ານຕ້ອງມີໂຄງການ Google Cloud ທີ່ເປີດໃຊ້ການຮຽກເກັບເງິນ ແລະ Places API (New). Google ຮຽກເກັບຄ່າໃຊ້ງານຈາກໂຄງການຂອງທ່ານໂດຍກົງ."
+
+#. Found in description paragraph.
+msgid "ten-address-suggest adds Google Places suggestions to the address fields in the WooCommerce Checkout block and classic checkout. Shoppers can choose a match, keep a previously entered apartment or unit, edit the suggested address or finish typing it by hand. If a lookup fails, they can continue with manual entry."
+msgstr "ten-address-suggest ເພີ່ມຄຳແນະນຳຈາກ Google Places ໃສ່ຊ່ອງທີ່ຢູ່ໃນບລັອກຊຳລະເງິນ ແລະ ໜ້າຊຳລະເງິນແບບດັ້ງເດີມຂອງ WooCommerce. ລູກຄ້າສາມາດເລືອກທີ່ຢູ່, ເກັບເລກຫ້ອງ ຫຼື ເລກຫົວໜ່ວຍທີ່ປ້ອນໄວ້ແລ້ວ, ແກ້ໄຂທີ່ຢູ່ທີ່ແນະນຳ ຫຼື ພິມຕໍ່ໃຫ້ຄົບເອງ. ຖ້າຄົ້ນຫາບໍ່ສຳເລັດ ກໍຍັງປ້ອນທີ່ຢູ່ເອງໄດ້."
+
+#. Found in description list item.
+msgid "<a href=\"https://policies.google.com/privacy\">Google privacy policy</a>"
+msgstr "<a href=\"https://policies.google.com/privacy\">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ Google</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://cloud.google.com/terms/maps-platform/eea\">Google Maps Platform EEA terms</a>"
+msgstr "<a href=\"https://cloud.google.com/terms/maps-platform/eea\">ຂໍ້ກຳນົດຂອງ Google Maps Platform ສຳລັບເຂດເສດຖະກິດເອີຣົບ</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://cloud.google.com/maps-platform/terms\">Google Maps Platform terms</a>"
+msgstr "<a href=\"https://cloud.google.com/maps-platform/terms\">ຂໍ້ກຳນົດຂອງ Google Maps Platform</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://developers.google.com/maps/documentation/places/web-service/policies\">Places policies and attribution</a>"
+msgstr "<a href=\"https://developers.google.com/maps/documentation/places/web-service/policies\">ນະໂຍບາຍ ແລະ ການລະບຸແຫຼ່ງຂໍ້ມູນຂອງ Places</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://developers.google.com/maps/documentation/places/web-service/overview\">Places API (New)</a>"
+msgstr "<a href=\"https://developers.google.com/maps/documentation/places/web-service/overview\">ພາບລວມຂອງ Places API (New)</a>"
+
+#. Found in description list item.
+msgid "When the shopper selects a suggestion, WordPress sends the place ID, language and the same token to Google Place Details (New) to request address components."
+msgstr "ເມື່ອລູກຄ້າເລືອກຄຳແນະນຳ WordPress ຈະສົ່ງລະຫັດສະຖານທີ່, ພາສາ ແລະ ໂທເຄັນເດີມໄປຫາ Google Place Details (New) ເພື່ອຂໍສ່ວນປະກອບຂອງທີ່ຢູ່."
+
+#. Found in description list item.
+msgid "When the shopper types at least three characters in a supported address field, WordPress sends the address fragment, selected country, language and a temporary session token to Google Autocomplete (New) for matching suggestions."
+msgstr "ເມື່ອລູກຄ້າພິມຢ່າງໜ້ອຍສາມຕົວອັກສອນໃນຊ່ອງທີ່ຢູ່ທີ່ຮອງຮັບ WordPress ຈະສົ່ງສ່ວນຂອງທີ່ຢູ່ທີ່ພິມແລ້ວ, ປະເທດທີ່ເລືອກ, ພາສາ ແລະ ໂທເຄັນເຊດຊັນຊົ່ວຄາວໄປຫາ Google Autocomplete (New) ເພື່ອຮັບຄຳແນະນຳທີ່ກົງກັນ."
+
+#. Found in description header.
+msgid "Credits and license"
+msgstr "ຜູ້ຮ່ວມພັດທະນາ ແລະ ສັນຍາອະນຸຍາດ"
+
+#. Found in description header.
+msgid "External services"
+msgstr "ບໍລິການພາຍນອກ"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Initial testing release with the checkout provider, server-side Google requests, settings page and French translation."
+msgstr "ລຸ້ນທົດສອບທຳອິດມີບໍລິການແນະນຳທີ່ຢູ່ໃນໜ້າຊຳລະເງິນ, ການສົ່ງຄຳຂໍໄປຫາ Google ຈາກເຊີບເວີ, ໜ້າຕັ້ງຄ່າ ແລະ ຄຳແປພາສາຝຣັ່ງ."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Preserve manually entered billing and shipping details when an address selection fails or becomes outdated. This prevents a JavaScript error in the Checkout block and keeps classic checkout fields editable."
+msgstr "ເກັບຂໍ້ມູນການແຈ້ງຊຳລະເງິນ ແລະ ການຈັດສົ່ງທີ່ປ້ອນເອງໄວ້ ເມື່ອເລືອກທີ່ຢູ່ບໍ່ສຳເລັດ ຫຼື ຜົນການເລືອກລ້າສະໄໝ. ວິທີນີ້ປ້ອງກັນຂໍ້ຜິດພາດ JavaScript ໃນບລັອກຊຳລະເງິນ ແລະ ຍັງແກ້ໄຂຊ່ອງຂໍ້ມູນໃນໜ້າຊຳລະເງິນແບບດັ້ງເດີມໄດ້."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Use WordPress language packs for the directory version and update the service disclosures and source notices."
+msgstr "ລຸ້ນໃນຄັງປລັກອິນໃຊ້ຊຸດພາສາຂອງ WordPress. ປັບປຸງຂໍ້ມູນກ່ຽວກັບບໍລິການພາຍນອກ ແລະ ໝາຍເຫດກ່ຽວກັບຊອດໂຄດ."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Validate the connecting IP address and count equivalent IPv6 addresses together. Prepare the rate limit table identifier in both database writes."
+msgstr "ກວດສອບທີ່ຢູ່ IP ທີ່ເຊື່ອມຕໍ່ ແລະ ນັບທີ່ຢູ່ IPv6 ທີ່ມີຄ່າເທົ່າກັນລວມກັນ. ສົ່ງຊື່ຕາຕະລາງຈຳກັດອັດຕາຄຳຂໍເປັນພາຣາມິເຕີໃນການຂຽນຂໍ້ມູນລົງຖານຂໍ້ມູນທັງສອງຄັ້ງ."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Validate the entire Google Places key before saving it. Invalid input leaves the existing key unchanged."
+msgstr "ກວດສອບກະແຈ Google Places ທັງໝົດກ່ອນບັນທຶກ. ຖ້າຂໍ້ມູນບໍ່ຖືກຕ້ອງ ກະແຈເດີມຈະບໍ່ປ່ຽນແປງ."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Stores updating from 0.1.2 keep their saved settings and checkout behavior. Compatibility testing now covers WooCommerce 11.4."
+msgstr "ຮ້ານຄ້າທີ່ອັບເດດຈາກລຸ້ນ 0.1.2 ຍັງຄົງການຕັ້ງຄ່າທີ່ບັນທຶກໄວ້ ແລະ ຂັ້ນຕອນຊຳລະເງິນເດີມ. ການທົດສອບຄວາມເຂົ້າກັນໄດ້ລວມເຖິງ WooCommerce 11.4 ແລ້ວ."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "First stable release for WordPress.org. Shoppers can choose a billing or shipping address from Google Places suggestions in the WooCommerce Checkout block and classic checkout."
+msgstr "ລຸ້ນສະຖຽນທຳອິດສຳລັບ WordPress.org. ລູກຄ້າສາມາດເລືອກທີ່ຢູ່ແຈ້ງຊຳລະເງິນ ຫຼື ຈັດສົ່ງຈາກຄຳແນະນຳຂອງ Google Places ໃນບລັອກຊຳລະເງິນ ແລະ ໜ້າຊຳລະເງິນແບບດັ້ງເດີມຂອງ WooCommerce."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Add 25 more locales to the plugin and readme translation sources. WordPress.org uses language packs."
+msgstr "ເພີ່ມຄຳແປອີກ 25 ຮູບແບບພາສາໃນໄຟລ໌ຕົ້ນສະບັບຄຳແປຂອງປລັກອິນ ແລະ ໄຟລ໌ readme. WordPress.org ໃຊ້ຊຸດພາສາ."

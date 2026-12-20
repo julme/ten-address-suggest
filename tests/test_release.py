@@ -71,6 +71,19 @@ class OfflineTests(unittest.TestCase):
         self.use(patch.object(package, "ROOT", root))
         return root
 
+    def test_translation_sources(self):
+        self.assertEqual(len(set(package.LOCALES)), 26)
+        directory = SOURCE / "docs" / "translations"
+        template = directory / f"{r.SLUG}-stable-readme-fr_FR.po"
+        for locale, po in zip(package.LOCALES, package.CATALOGS):
+            with self.subTest(locale=locale):
+                self.assertEqual(r.compile_catalog(r.read(po)), r.read(po[:-2] + "mo"))
+                path = directory / f"{r.SLUG}-stable-readme-{locale}.po"
+                r.command("msgcmp", "--no-fuzzy-matching", str(path), str(template))
+                data = r.gettext.GNUTranslations(io.BytesIO(r.compile_catalog(path.read_bytes())))
+                self.assertEqual(data.info()["language"], locale)
+                self.assertEqual(data.gettext(r.SLUG), r.SLUG)
+
     def test_preview_has_no_side_effects(self):
         with patch.object(r, "publish") as publish, patch.object(r, "write_bundle") as save:
             r.main([NEXT, "--change", NOTES[0]])
@@ -87,7 +100,9 @@ class OfflineTests(unittest.TestCase):
         self.assertIn(f"= {NEXT} =\n* {NOTES[0]}\n* {NOTES[1]}\n\n= {OLD} =", r.read("readme.txt").decode())
         self.assertIn(f"v{NEXT}.md#recreate-the-installer", r.read("README.md").decode())
         self.assertIn(f"tree/v{NEXT}", r.read("licenses/NOTICE.md").decode())
-        self.assertEqual(r.compile_catalog(r.read(r.PO)), r.read(r.MO))
+        for po in package.CATALOGS:
+            self.assertIn(f"Project-Id-Version: {r.SLUG} {NEXT}".encode(), r.read(po))
+            self.assertEqual(r.compile_catalog(r.read(po)), r.read(po[:-2] + "mo"))
 
         def scratch(*args):
             env = {"PATH": os.environ["PATH"], "TZ": "UTC", "GIT_CONFIG_NOSYSTEM": "1",
@@ -105,7 +120,7 @@ class OfflineTests(unittest.TestCase):
         for directory, files in ((False, rel.github), (True, rel.wordpress)):
             name = package.installer_name(NEXT, wordpress_org=directory)
             entries = package.verified_files(files[name], wordpress_org=directory)
-            self.assertEqual(len(entries), 7 if directory else 10)
+            self.assertEqual(len(entries), 7 if directory else 60)
             self.assertEqual(any(n.startswith("languages/") for n in entries), not directory)
             self.assertIn(r.sha256(files[name]).hexdigest().encode(), rel.notes)
 

@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Original translations for ten-address-suggest. Native-speaker review pending.
+# Terminology reference (WooPayments contributors): https://translate.wordpress.org/projects/wp-plugins/woocommerce-payments/stable/lo/default/
+# Admin labels (WooCommerce 11.4.1 contributors): https://translate.wordpress.org/projects/wp-plugins/woocommerce/stable/lo/default/
+msgid ""
+msgstr ""
+"Project-Id-Version: ten-address-suggest 1.0.0\n"
+"POT-Creation-Date: 2026-12-12 00:00+0100\n"
+"PO-Revision-Date: 2026-12-20 20:24+0000\n"
+"Last-Translator: Codex (AI-assisted translation)\n"
+"Language-Team: Lao\n"
+"Language: lo\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: ten-address-suggest\n"
+
+#: ten-address-suggest.php:4
+msgid "Google Places address suggestions for the WooCommerce checkout."
+msgstr "ແນະນຳທີ່ຢູ່ຈາກ Google Places ໃນໜ້າຊຳລະເງິນຂອງ WooCommerce."
+
+#: ten-address-suggest.php:43
+msgid "ten-address-suggest requires WooCommerce 10.3 or later."
+msgstr "ten-address-suggest ຕ້ອງໃຊ້ WooCommerce ລຸ້ນ 10.3 ຫຼື ໃໝ່ກວ່າ."
+
+#: includes/places.php:7
+msgid "Enter the address manually."
+msgstr "ກະລຸນາປ້ອນທີ່ຢູ່ດ້ວຍຕົນເອງ."
+
+#: includes/settings.php:7
+msgid "Address suggestions"
+msgstr "ຄຳແນະນຳທີ່ຢູ່"
+
+#: includes/settings.php:16
+msgid "Checkout address suggestions"
+msgstr "ຄຳແນະນຳທີ່ຢູ່ໃນໜ້າຊຳລະເງິນ"
+
+#: includes/settings.php:17
+msgid "Enable Places API (New) on your own Google Cloud project with billing enabled. Google bills your project directly. Restrict the key to this API and, when available, your server’s fixed outbound IP."
+msgstr "ເປີດໃຊ້ Places API (New) ໃນໂຄງການ Google Cloud ຂອງທ່ານ ແລະ ກວດເບິ່ງວ່າໄດ້ເປີດໃຊ້ການຮຽກເກັບເງິນແລ້ວ. Google ຮຽກເກັບຄ່າໃຊ້ບໍລິການຈາກໂຄງການຂອງທ່ານໂດຍກົງ. ຈຳກັດໃຫ້ໃຊ້ກະແຈໄດ້ກັບ API ນີ້ເທົ່ານັ້ນ. ຖ້າເຊີບເວີມີທີ່ຢູ່ IP ຂາອອກແບບຄົງທີ່ ໃຫ້ຈຳກັດການໃຊ້ກະແຈໄວ້ສະເພາະທີ່ຢູ່ IP ນັ້ນດ້ວຍ."
+
+#: includes/settings.php:18
+msgid "Google Places server API key"
+msgstr "ກະແຈ API ສຳລັບ Google Places ເທິງເຊີບເວີ"
+
+#: includes/settings.php:21
+msgid "A key is saved. Leave the field empty to keep it, or enter a replacement."
+msgstr "ມີກະແຈທີ່ບັນທຶກໄວ້ແລ້ວ. ປ່ອຍຊ່ອງນີ້ໃຫ້ຫວ່າງເພື່ອເກັບກະແຈເດີມໄວ້ ຫຼື ປ້ອນກະແຈໃໝ່ເພື່ອປ່ຽນແທນ."
+
+#: includes/settings.php:22
+msgid "Remove the saved key"
+msgstr "ລຶບກະແຈທີ່ບັນທຶກໄວ້"
+
+#: includes/settings.php:24
+msgid "After saving, enable address autocomplete under WooCommerce → Settings → General. While shoppers type, the store sends the address fragment and country to Google. Disclose this use in your store policies."
+msgstr "ຫຼັງຈາກບັນທຶກແລ້ວ ໃຫ້ເປີດໃຊ້ “ການຕື່ມທີ່ຢູ່ອັດຕະໂນມັດ” ຢູ່ WooCommerce → ຕັ້ງຄ່າ → ທົ່ວໄປ. ໃນຂະນະທີ່ລູກຄ້າພິມ ຮ້ານຄ້າຈະສົ່ງສ່ວນຂອງທີ່ຢູ່ທີ່ພິມແລ້ວ ແລະ ປະເທດໄປໃຫ້ Google. ໃຫ້ລະບຸການນຳໃຊ້ຂໍ້ມູນນີ້ໃນນະໂຍບາຍຂອງຮ້ານຄ້າ."
+
+#: includes/settings.php:48
+msgid "The key contains unexpected characters or has an invalid length."
+msgstr "ກະແຈມີອັກສອນທີ່ບໍ່ອະນຸຍາດ ຫຼື ມີຄວາມຍາວບໍ່ຖືກຕ້ອງ."

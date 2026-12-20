@@ -6,7 +6,7 @@ A shopper chooses a country and types the first few characters of a street addre
 
 **Version 1.0.0** · [Release notes](docs/releases/v1.0.0.md)
 
-The WordPress.org build uses WordPress language packs. The GitHub ZIP includes the French translation. Both builds use the same WooCommerce settings.
+The WordPress.org build uses WordPress language packs. The GitHub ZIP includes translations for 26 locales. Both builds use the same WooCommerce settings.
 
 ## Install the GitHub ZIP on a test store
 
@@ -30,9 +30,9 @@ python3 -B tests/test_release.py -v
 python3 tools/package.py build
 ```
 
-By default the packager reads the ten GitHub distribution files, including `licenses/NOTICE.md`, from `HEAD`, compares them with the working tree and writes a versioned WordPress ZIP and its SHA-256 file. Use `--tag v1.0.0` to require this version. Commit changes to the distribution files before packaging. Use a fresh output directory for a different build of the same version. The compressed 0.1.0 author update has its own [reproduction instructions](docs/releases/v0.1.0.md#recreate-the-installer).
+By default the packager reads the GitHub distribution files, including `licenses/NOTICE.md`, from `HEAD`, compares them with the working tree and writes a versioned WordPress ZIP and its SHA-256 file. Use `--tag v1.0.0` to require this version. Commit changes to the distribution files before packaging. Use a fresh output directory for a different build of the same version. The compressed 0.1.0 author update has its own [reproduction instructions](docs/releases/v0.1.0.md#recreate-the-installer).
 
-**Check and package** runs on pull requests, pushes to `main`, `v*` tags and manual runs. It checks PHP and JavaScript, recompiles the French catalog and builds one candidate. Four disposable jobs install the candidate on WordPress 6.7.12 with WooCommerce 10.3.0 and on current stable WordPress and WooCommerce, each with WooPayments absent and active. Every job verifies the ZIP checksum and the upstream plugin digests.
+**Check and package** runs on pull requests, pushes to `main`, `v*` tags and manual runs. It checks PHP and JavaScript, checks the plugin and readme catalogs and builds one candidate. Four disposable jobs install the candidate on WordPress 6.7.12 with WooCommerce 10.3.0 and on current stable WordPress and WooCommerce, each with WooPayments absent and active. Every job verifies the ZIP checksum and the upstream plugin digests.
 
 The jobs exercise the REST endpoints with WP-CLI and run Chrome against the Checkout block and classic shortcode. Google responses come from a test-only WordPress HTTP filter. Playwright checks separate billing and shipping sessions, country changes, attribution, request counts and manual entry. It reads back both addresses from submitted cash-on-delivery orders. The jobs retain version lists, test output, request counts and failure traces for seven days. The final job offers the tested ZIP and checksum after all four jobs pass. Live Google service and connected WooPayments account checks require separate store acceptance. [Check workflow](.github/workflows/checks.yml) · [Checkout tests](tests/e2e/)
 
@@ -42,14 +42,14 @@ The jobs exercise the REST endpoints with WP-CLI and run Chrome against the Chec
 
 Maintainers can [preview and publish a routine update](docs/wordpress-org.md#routine-updates) with one local command. The default preview is offline. Publication requires an explicit option and a separate manual review by `julme` in GitHub. Interrupted releases can be verified without repeating publication.
 
-The [WordPress.org workflow](.github/workflows/wordpress-org.yml) requests a separate installer when a stable GitHub release tagged `vX.Y.Z` is published. All four checkout configurations test the WordPress.org ZIP, which uses language packs. The GitHub installer keeps the bundled French translation. After approval, one SVN commit updates `trunk/` with the tested files, creates the version tag and publishes the [128 px](.wordpress-org/icon-128x128.png) and [256 px](.wordpress-org/icon-256x256.png) icons in the top-level `assets/` directory. Both installers exclude these images. The workflow then checks the version in the public directory. GitHub pre-releases are excluded. The [release guide](docs/wordpress-org.md) covers the protected environment, offline rehearsal, confirmation emails and delayed directory updates.
+The [WordPress.org workflow](.github/workflows/wordpress-org.yml) requests a separate installer when a stable GitHub release tagged `vX.Y.Z` is published. All four checkout configurations test the WordPress.org ZIP, which uses language packs. The GitHub installer bundles all 26 plugin catalogs. After approval, one SVN commit updates `trunk/` with the tested files, creates the version tag and publishes the [128 px](.wordpress-org/icon-128x128.png) and [256 px](.wordpress-org/icon-256x256.png) icons in the top-level `assets/` directory. Both installers exclude these images. The workflow then checks the version in the public directory. GitHub pre-releases are excluded. The [release guide](docs/wordpress-org.md) covers the protected environment, offline rehearsal, confirmation emails and delayed directory updates.
 
 ## How it works
 
 - The extension uses WooCommerce’s native address provider interface for the Checkout block and the classic checkout shortcode. Billing and shipping have separate search sessions.
 - Once the shopper types at least three characters, WordPress requests suggestions from Google for the country selected in that form. Selecting a suggestion requests its address components. WooCommerce saves the address the shopper submits with the order.
 - The server holds the key and Google bills the merchant’s Cloud project for usage. WooPayments is optional. When enabled with a saved key, the extension suppresses WooPayments’ address-provider registration. WooCommerce still manages payment methods.
-- The GitHub installer includes English and French (`fr_FR`) messages. Translations for the WordPress.org installer are managed through [translate.wordpress.org](https://translate.wordpress.org/).
+- The GitHub installer includes English and [translations for 26 locales](languages/). The [directory readme translations](docs/translations/) are separate PO files for review. The new translations are AI-assisted and await native-speaker review. WordPress.org distributes approved translations through [Translate WordPress](https://translate.wordpress.org/projects/wp-plugins/ten-address-suggest/).
 
 ## Source and license
 

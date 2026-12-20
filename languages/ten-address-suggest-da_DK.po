@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Original translations for ten-address-suggest. Native-speaker review pending.
+# Terminology reference (WooPayments contributors): https://translate.wordpress.org/projects/wp-plugins/woocommerce-payments/stable/da/default/
+# Admin labels (WooCommerce 11.4.1 contributors): https://translate.wordpress.org/projects/wp-plugins/woocommerce/stable/da/default/
+msgid ""
+msgstr ""
+"Project-Id-Version: ten-address-suggest 1.0.0\n"
+"POT-Creation-Date: 2026-12-12 00:00+0100\n"
+"PO-Revision-Date: 2026-12-20 20:24+0000\n"
+"Last-Translator: Codex (AI-assisted translation)\n"
+"Language-Team: Danish\n"
+"Language: da_DK\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: ten-address-suggest\n"
+
+#: ten-address-suggest.php:4
+msgid "Google Places address suggestions for the WooCommerce checkout."
+msgstr "Foreslår adresser med Google Places ved kassen i WooCommerce."
+
+#: ten-address-suggest.php:43
+msgid "ten-address-suggest requires WooCommerce 10.3 or later."
+msgstr "ten-address-suggest kræver WooCommerce 10.3 eller nyere."
+
+#: includes/places.php:7
+msgid "Enter the address manually."
+msgstr "Indtast adressen manuelt."
+
+#: includes/settings.php:7
+msgid "Address suggestions"
+msgstr "Adresseforslag"
+
+#: includes/settings.php:16
+msgid "Checkout address suggestions"
+msgstr "Adresseforslag ved kassen"
+
+#: includes/settings.php:17
+msgid "Enable Places API (New) on your own Google Cloud project with billing enabled. Google bills your project directly. Restrict the key to this API and, when available, your server’s fixed outbound IP."
+msgstr "Aktivér Places API (New) i dit eget Google Cloud-projekt, og kontrollér, at fakturering er aktiveret. Google fakturerer dit projekt direkte for forbruget. Begræns nøglen til denne API og, hvis din server har en fast IP-adresse til udgående trafik, også til den IP-adresse."
+
+#: includes/settings.php:18
+msgid "Google Places server API key"
+msgstr "API-nøgle til Google Places på serveren"
+
+#: includes/settings.php:21
+msgid "A key is saved. Leave the field empty to keep it, or enter a replacement."
+msgstr "Der er allerede gemt en nøgle. Lad feltet stå tomt for at beholde den, eller indtast en ny nøgle for at erstatte den."
+
+#: includes/settings.php:22
+msgid "Remove the saved key"
+msgstr "Fjern den gemte nøgle"
+
+#: includes/settings.php:24
+msgid "After saving, enable address autocomplete under WooCommerce → Settings → General. While shoppers type, the store sends the address fragment and country to Google. Disclose this use in your store policies."
+msgstr "Når du har gemt ændringerne, skal du aktivere »Automatisk udfyldning af adresse« under WooCommerce → Indstillinger → Generel. Mens kunden skriver, sender webshoppen den indtastede del af adressen og landet til Google. Beskriv denne brug af oplysninger i webshoppens politikker."
+
+#: includes/settings.php:48
+msgid "The key contains unexpected characters or has an invalid length."
+msgstr "Nøglen indeholder uventede tegn eller har en ugyldig længde."

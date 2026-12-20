@@ -1,0 +1,156 @@
+# Translation of Plugins - ten-address-suggest - Stable Readme (latest release) in Ukrainian
+# This file is distributed under the same license as the Plugins - ten-address-suggest - Stable Readme (latest release) package.
+# Local translation for review. Source text from the WordPress.org 1.0.1 readme.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-12-20 21:10+0000\n"
+"Last-Translator: Codex (AI-assisted translation)\n"
+"Language-Team: Ukrainian\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"Language: uk\n"
+"Project-Id-Version: Plugins - ten-address-suggest - Stable Readme (latest release)\n"
+
+#. Short description.
+#, gp-priority: high
+msgid "Suggest billing and shipping addresses at WooCommerce checkout with your own Google Places API key."
+msgstr "Пропонуйте платіжні адреси й адреси доставки під час оформлення замовлення у WooCommerce за допомогою власного ключа API Google Places."
+
+#. Plugin name.
+#, gp-priority: high
+msgid "ten-address-suggest"
+msgstr "ten-address-suggest"
+
+#. Found in faq paragraph.
+msgid "Clear Address autocomplete in WooCommerce &gt; Settings &gt; General to disable suggestions across the store. To stop only this provider, remove the saved key under Address suggestions or deactivate the plugin."
+msgstr "Щоб вимкнути підказки в усьому магазині, зніміть позначку «Автозаповнення адреси» у розділі WooCommerce &gt; Налаштування &gt; Загальне. Щоб вимкнути лише цього постачальника, видаліть збережений ключ у розділі «Підказки адрес» або деактивуйте плагін."
+
+#. Found in faq paragraph.
+msgid "No. If WooPayments is active, this plugin suppresses its address provider while a key is saved and address autocomplete is enabled. Your payment settings stay unchanged."
+msgstr "Ні. Якщо WooPayments активний, плагін вимикає його службу підказок адрес, поки збережено ключ і ввімкнено автозаповнення адреси. Налаштування оплати не змінюються."
+
+#. Found in faq header.
+msgid "How do I turn off suggestions?"
+msgstr "Як вимкнути підказки?"
+
+#. Found in faq header.
+msgid "Is WooPayments required?"
+msgstr "Чи потрібен WooPayments?"
+
+#. Found in installation list item.
+msgid "On an HTTPS test checkout, select a country and type at least three characters of a street address. Check the billing and shipping addresses on a test order."
+msgstr "Відкрийте сторінку оформлення замовлення на тестовому сайті через HTTPS. Виберіть країну та введіть принаймні три символи адреси. Зробіть тестове замовлення й перевірте платіжну адресу та адресу доставки."
+
+#. Found in installation list item.
+msgid "Open WooCommerce &gt; Settings &gt; General, turn on Address autocomplete and save. Select ten-address-suggest if the preferred provider selector appears."
+msgstr "Відкрийте розділ WooCommerce &gt; Налаштування &gt; Загальне, увімкніть параметр «Автозаповнення адреси» і збережіть зміни. Якщо з’явиться список для вибору бажаного постачальника, виберіть ten-address-suggest."
+
+#. Found in installation list item.
+msgid "Save the key under WooCommerce &gt; Settings &gt; Address suggestions. Review the external service disclosure below before enabling suggestions."
+msgstr "Збережіть ключ у розділі WooCommerce &gt; Налаштування &gt; Підказки адрес. Перш ніж увімкнути підказки, прочитайте розділ «Зовнішні сервіси» нижче."
+
+#. Found in installation list item.
+msgid "Enable Places API (New) in your Google Cloud project. Restrict a server key to that API and, where possible, to your server's fixed outbound IP addresses."
+msgstr "Увімкніть Places API (New) у своєму проєкті Google Cloud. Дозвольте використовувати серверний ключ лише для цього API та, якщо можливо, лише з постійних IP-адрес сервера для вихідних з’єднань."
+
+#. Found in installation list item.
+msgid "Install and activate WooCommerce 10.3 or later, then install and activate ten-address-suggest."
+msgstr "Установіть і активуйте WooCommerce версії 10.3 або новішої. Потім установіть і активуйте ten-address-suggest."
+
+#. Found in description paragraph.
+msgid "The WooPayments address provider by Automattic was the architectural reference for this independent implementation of the WooCommerce provider interface. Original project materials are licensed under GPL-3.0-or-later. The installer includes the readable sources, LICENSE and licenses/NOTICE.md. <a href=\"https://github.com/julme/ten-address-suggest/tree/v1.0.1\">Version 1.0.1 source</a>"
+msgstr "За основу архітектури цієї незалежної реалізації інтерфейсу постачальників WooCommerce взято службу підказок адрес WooPayments від Automattic. Оригінальні матеріали проєкту поширюються за ліцензією GPL-3.0-or-later. Інсталяційний пакет містить читабельний вихідний код і файли LICENSE та licenses/NOTICE.md. <a href=\"https://github.com/julme/ten-address-suggest/tree/v1.0.1\">Вихідний код версії 1.0.1</a>"
+
+#. Found in description paragraph.
+msgid "WordPress authenticates each request to Google with the server key. The key stays out of the shopper's browser. The suggestion list includes Google Maps attribution. Explain these transfers in your store's privacy disclosures and link to the applicable terms and privacy policy."
+msgstr "WordPress використовує серверний ключ для автентифікації кожного запиту до Google. Ключ не потрапляє до браузера покупця. У списку підказок зазначено джерело даних Google Maps. Опишіть передавання цих даних у повідомленні магазину про конфіденційність і додайте посилання на відповідні умови та політику конфіденційності."
+
+#. Found in description paragraph.
+msgid "This plugin uses Google Places API (New) to suggest and complete addresses. Requests start only after a store administrator saves a key and enables WooCommerce address autocomplete. They can occur before a shopper places an order."
+msgstr "Плагін використовує Google Places API (New) для підказок і автозаповнення адрес. Запити надсилаються лише після того, як адміністратор магазину збереже ключ і ввімкне автозаповнення адреси у WooCommerce. Це може статися ще до того, як покупець оформить замовлення."
+
+#. Found in description paragraph.
+msgid "WooCommerce 10.3 or later provides the suggestion list and saves the address with the order. WordPress manages translations for the directory version through language packs. You need a Google Cloud project with billing and Places API (New) enabled. Google bills your project directly for usage."
+msgstr "Починаючи з версії 10.3, WooCommerce показує список підказок і зберігає адресу разом із замовленням. WordPress керує перекладами версії з каталогу за допомогою мовних пакетів. Потрібен проєкт Google Cloud із налаштованою оплатою й увімкненим Places API (New). Google стягує плату за використання API безпосередньо з платіжного облікового запису проєкту."
+
+#. Found in description paragraph.
+msgid "ten-address-suggest adds Google Places suggestions to the address fields in the WooCommerce Checkout block and classic checkout. Shoppers can choose a match, keep a previously entered apartment or unit, edit the suggested address or finish typing it by hand. If a lookup fails, they can continue with manual entry."
+msgstr "ten-address-suggest додає підказки Google Places до полів адреси в блоці оформлення замовлення й на класичній сторінці оформлення замовлення WooCommerce. Покупець може вибрати адресу, зберегти вже введений номер квартири чи приміщення, змінити запропоновану адресу або дописати її вручну. Якщо пошук не спрацює, можна продовжити введення вручну."
+
+#. Found in description list item.
+msgid "<a href=\"https://policies.google.com/privacy\">Google privacy policy</a>"
+msgstr "<a href=\"https://policies.google.com/privacy\">Політика конфіденційності Google</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://cloud.google.com/terms/maps-platform/eea\">Google Maps Platform EEA terms</a>"
+msgstr "<a href=\"https://cloud.google.com/terms/maps-platform/eea\">Умови використання Google Maps Platform у Європейській економічній зоні</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://cloud.google.com/maps-platform/terms\">Google Maps Platform terms</a>"
+msgstr "<a href=\"https://cloud.google.com/maps-platform/terms\">Умови використання Google Maps Platform</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://developers.google.com/maps/documentation/places/web-service/policies\">Places policies and attribution</a>"
+msgstr "<a href=\"https://developers.google.com/maps/documentation/places/web-service/policies\">Правила Places і вимоги до зазначення джерела</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://developers.google.com/maps/documentation/places/web-service/overview\">Places API (New)</a>"
+msgstr "<a href=\"https://developers.google.com/maps/documentation/places/web-service/overview\">Огляд Places API (New)</a>"
+
+#. Found in description list item.
+msgid "When the shopper selects a suggestion, WordPress sends the place ID, language and the same token to Google Place Details (New) to request address components."
+msgstr "Коли покупець вибирає підказку, WordPress надсилає ідентифікатор місця, мову й той самий токен до Google Place Details (New), щоб отримати складові адреси."
+
+#. Found in description list item.
+msgid "When the shopper types at least three characters in a supported address field, WordPress sends the address fragment, selected country, language and a temporary session token to Google Autocomplete (New) for matching suggestions."
+msgstr "Коли покупець вводить принаймні три символи в підтримуване поле адреси, WordPress надсилає введену частину адреси, вибрану країну, мову й тимчасовий токен сеансу до Google Autocomplete (New), щоб отримати відповідні підказки."
+
+#. Found in description header.
+msgid "Credits and license"
+msgstr "Подяки та ліцензія"
+
+#. Found in description header.
+msgid "External services"
+msgstr "Зовнішні сервіси"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Initial testing release with the checkout provider, server-side Google requests, settings page and French translation."
+msgstr "Перша тестова версія зі службою підказок адрес під час оформлення замовлення, запитами до Google із сервера, сторінкою налаштувань і перекладом французькою мовою."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Preserve manually entered billing and shipping details when an address selection fails or becomes outdated. This prevents a JavaScript error in the Checkout block and keeps classic checkout fields editable."
+msgstr "Введені вручну платіжні дані та відомості про доставку зберігаються, якщо вибрати адресу не вдалося або вибір утратив актуальність. Це запобігає помилці JavaScript у блоці оформлення замовлення та дає змогу редагувати поля на класичній сторінці оформлення замовлення."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Use WordPress language packs for the directory version and update the service disclosures and source notices."
+msgstr "Версія з каталогу використовує мовні пакети WordPress. Оновлено відомості про зовнішні сервіси й повідомлення про вихідний код."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Validate the connecting IP address and count equivalent IPv6 addresses together. Prepare the rate limit table identifier in both database writes."
+msgstr "Перевіряється IP-адреса з’єднання. Для рівнозначних адрес IPv6 використовується спільний лічильник. Ідентифікатор таблиці обмеження частоти запитів передається як параметр в обох операціях запису до бази даних."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Validate the entire Google Places key before saving it. Invalid input leaves the existing key unchanged."
+msgstr "Перед збереженням перевіряється весь ключ Google Places. Якщо значення неприпустиме, наявний ключ залишається без змін."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Stores updating from 0.1.2 keep their saved settings and checkout behavior. Compatibility testing now covers WooCommerce 11.4."
+msgstr "Після оновлення з версії 0.1.2 зберігаються налаштування магазину й порядок оформлення замовлення. Тести сумісності тепер охоплюють WooCommerce 11.4."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "First stable release for WordPress.org. Shoppers can choose a billing or shipping address from Google Places suggestions in the WooCommerce Checkout block and classic checkout."
+msgstr "Перша стабільна версія для WordPress.org. У блоці оформлення замовлення й на класичній сторінці оформлення замовлення WooCommerce покупці можуть вибирати платіжну адресу чи адресу доставки з підказок Google Places."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Add 25 more locales to the plugin and readme translation sources. WordPress.org uses language packs."
+msgstr "До вихідних файлів перекладів плагіна й файлу readme додано ще 25 мовних варіантів. WordPress.org використовує мовні пакети."

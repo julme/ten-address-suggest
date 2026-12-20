@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Original translations for ten-address-suggest. Native-speaker review pending.
+# Terminology reference (WooPayments contributors): https://translate.wordpress.org/projects/wp-plugins/woocommerce-payments/stable/ar/default/
+# Admin labels (WooCommerce 11.4.1 contributors): https://translate.wordpress.org/projects/wp-plugins/woocommerce/stable/ar/default/
+msgid ""
+msgstr ""
+"Project-Id-Version: ten-address-suggest 1.0.0\n"
+"POT-Creation-Date: 2026-12-12 00:00+0100\n"
+"PO-Revision-Date: 2026-12-20 20:24+0000\n"
+"Last-Translator: Codex (AI-assisted translation)\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n == 0) ? 0 : ((n == 1) ? 1 : ((n == 2) ? 2 : ((n % 100 >= 3 && n % 100 <= 10) ? 3 : ((n % 100 >= 11 && n % 100 <= 99) ? 4 : 5))));\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: ten-address-suggest\n"
+
+#: ten-address-suggest.php:4
+msgid "Google Places address suggestions for the WooCommerce checkout."
+msgstr "يقترح عناوين باستخدام Google Places عند إتمام الطلب في WooCommerce."
+
+#: ten-address-suggest.php:43
+msgid "ten-address-suggest requires WooCommerce 10.3 or later."
+msgstr "يتطلب تشغيل ten-address-suggest إصدار WooCommerce 10.3 أو إصدارًا أحدث."
+
+#: includes/places.php:7
+msgid "Enter the address manually."
+msgstr "أدخل العنوان يدويًا."
+
+#: includes/settings.php:7
+msgid "Address suggestions"
+msgstr "اقتراحات العناوين"
+
+#: includes/settings.php:16
+msgid "Checkout address suggestions"
+msgstr "اقتراحات العناوين عند إتمام الطلب"
+
+#: includes/settings.php:17
+msgid "Enable Places API (New) on your own Google Cloud project with billing enabled. Google bills your project directly. Restrict the key to this API and, when available, your server’s fixed outbound IP."
+msgstr "فعّل Places API (New) في مشروعك الخاص على Google Cloud وتأكد من تفعيل الفوترة. تفرض Google رسوم الاستخدام على مشروعك مباشرةً. قيّد استخدام المفتاح بواجهة برمجة التطبيقات هذه. إذا كان لخادمك عنوان IP ثابت للاتصالات الصادرة، فقيّد استخدام المفتاح بهذا العنوان أيضًا."
+
+#: includes/settings.php:18
+msgid "Google Places server API key"
+msgstr "مفتاح واجهة برمجة تطبيقات Google Places للخادم"
+
+#: includes/settings.php:21
+msgid "A key is saved. Leave the field empty to keep it, or enter a replacement."
+msgstr "يوجد مفتاح محفوظ بالفعل. اترك الحقل فارغًا للاحتفاظ به أو أدخل مفتاحًا جديدًا لاستبداله."
+
+#: includes/settings.php:22
+msgid "Remove the saved key"
+msgstr "إزالة المفتاح المحفوظ"
+
+#: includes/settings.php:24
+msgid "After saving, enable address autocomplete under WooCommerce → Settings → General. While shoppers type, the store sends the address fragment and country to Google. Disclose this use in your store policies."
+msgstr "بعد حفظ التغييرات، انتقل إلى WooCommerce ← الإعدادات ← عام وفعّل خيار «تمكين البحث عن العنوان التنبؤي» ضمن «اكتمل العنوان تلقائيًا». أثناء كتابة العميل للعنوان، يرسل المتجر إلى Google الجزء الذي أدخله من العنوان والبلد. وضّح هذا الاستخدام للبيانات في سياسات متجرك."
+
+#: includes/settings.php:48
+msgid "The key contains unexpected characters or has an invalid length."
+msgstr "يحتوي المفتاح على أحرف غير متوقعة أو أن طوله غير صحيح."

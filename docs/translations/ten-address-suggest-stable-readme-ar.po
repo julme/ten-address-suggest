@@ -1,0 +1,156 @@
+# Translation of Plugins - ten-address-suggest - Stable Readme (latest release) in Arabic
+# This file is distributed under the same license as the Plugins - ten-address-suggest - Stable Readme (latest release) package.
+# Local translation for review. Source text from the WordPress.org 1.0.1 readme.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-12-20 21:10+0000\n"
+"Last-Translator: Codex (AI-assisted translation)\n"
+"Language-Team: Arabic\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n == 0) ? 0 : ((n == 1) ? 1 : ((n == 2) ? 2 : ((n % 100 >= 3 && n % 100 <= 10) ? 3 : ((n % 100 >= 11 && n % 100 <= 99) ? 4 : 5))));\n"
+"Language: ar\n"
+"Project-Id-Version: Plugins - ten-address-suggest - Stable Readme (latest release)\n"
+
+#. Short description.
+#, gp-priority: high
+msgid "Suggest billing and shipping addresses at WooCommerce checkout with your own Google Places API key."
+msgstr "اقترح عناوين الفوترة والشحن عند إتمام الطلب في WooCommerce باستخدام مفتاح API الخاص بك لخدمة Google Places."
+
+#. Plugin name.
+#, gp-priority: high
+msgid "ten-address-suggest"
+msgstr "ten-address-suggest"
+
+#. Found in faq paragraph.
+msgid "Clear Address autocomplete in WooCommerce &gt; Settings &gt; General to disable suggestions across the store. To stop only this provider, remove the saved key under Address suggestions or deactivate the plugin."
+msgstr "لإيقاف الاقتراحات في المتجر بأكمله، انتقل إلى WooCommerce &gt; الإعدادات &gt; عام وأزل علامة الاختيار عن «تمكين البحث عن العنوان التنبؤي» ضمن «اكتمل العنوان تلقائيًا». لإيقاف هذا المزوّد وحده، احذف المفتاح المحفوظ في «اقتراحات العناوين» أو عطّل الإضافة."
+
+#. Found in faq paragraph.
+msgid "No. If WooPayments is active, this plugin suppresses its address provider while a key is saved and address autocomplete is enabled. Your payment settings stay unchanged."
+msgstr "لا. إذا كان WooPayments مفعّلًا، تُوقِف هذه الإضافة مزوّد العناوين التابع له ما دام هناك مفتاح محفوظ وكانت ميزة الإكمال التلقائي للعناوين مفعّلة. تبقى إعدادات الدفع كما هي."
+
+#. Found in faq header.
+msgid "How do I turn off suggestions?"
+msgstr "كيف أوقف الاقتراحات؟"
+
+#. Found in faq header.
+msgid "Is WooPayments required?"
+msgstr "هل يلزم استخدام WooPayments؟"
+
+#. Found in installation list item.
+msgid "On an HTTPS test checkout, select a country and type at least three characters of a street address. Check the billing and shipping addresses on a test order."
+msgstr "افتح صفحة إتمام الطلب في موقع الاختبار عبر HTTPS. اختر بلدًا واكتب ثلاثة أحرف على الأقل من عنوان الشارع. أنشئ طلبًا تجريبيًا وتحقق من عنوانَي الفوترة والشحن."
+
+#. Found in installation list item.
+msgid "Open WooCommerce &gt; Settings &gt; General, turn on Address autocomplete and save. Select ten-address-suggest if the preferred provider selector appears."
+msgstr "انتقل إلى WooCommerce &gt; الإعدادات &gt; عام وفعّل خيار «تمكين البحث عن العنوان التنبؤي» ضمن «اكتمل العنوان تلقائيًا»، ثم احفظ التغييرات. إذا ظهر خيار تحديد المزوّد المفضّل، فاختر ten-address-suggest."
+
+#. Found in installation list item.
+msgid "Save the key under WooCommerce &gt; Settings &gt; Address suggestions. Review the external service disclosure below before enabling suggestions."
+msgstr "احفظ المفتاح في WooCommerce &gt; الإعدادات &gt; اقتراحات العناوين. قبل تفعيل الاقتراحات، اقرأ قسم «الخدمات الخارجية» أدناه."
+
+#. Found in installation list item.
+msgid "Enable Places API (New) in your Google Cloud project. Restrict a server key to that API and, where possible, to your server's fixed outbound IP addresses."
+msgstr "فعّل Places API (New) في مشروعك على Google Cloud. قيّد استخدام مفتاح الخادم بهذه الواجهة، وإذا أمكن، بعناوين IP الثابتة للاتصالات الصادرة من خادمك."
+
+#. Found in installation list item.
+msgid "Install and activate WooCommerce 10.3 or later, then install and activate ten-address-suggest."
+msgstr "ثبّت WooCommerce 10.3 أو إصدارًا أحدث وفعّله، ثم ثبّت إضافة ten-address-suggest وفعّلها."
+
+#. Found in description paragraph.
+msgid "The WooPayments address provider by Automattic was the architectural reference for this independent implementation of the WooCommerce provider interface. Original project materials are licensed under GPL-3.0-or-later. The installer includes the readable sources, LICENSE and licenses/NOTICE.md. <a href=\"https://github.com/julme/ten-address-suggest/tree/v1.0.1\">Version 1.0.1 source</a>"
+msgstr "استُخدم مزوّد العناوين في WooPayments الذي طوّرته شركة Automattic مرجعًا لتصميم هذا التنفيذ المستقل لواجهة مزوّدي العناوين في WooCommerce. تتوفر مواد المشروع الأصلية بموجب ترخيص GPL-3.0-or-later. تتضمن حزمة التثبيت الشفرة المصدرية المقروءة وملفَي LICENSE وlicenses/NOTICE.md. <a href=\"https://github.com/julme/ten-address-suggest/tree/v1.0.1\">الشفرة المصدرية للإصدار 1.0.1</a>"
+
+#. Found in description paragraph.
+msgid "WordPress authenticates each request to Google with the server key. The key stays out of the shopper's browser. The suggestion list includes Google Maps attribution. Explain these transfers in your store's privacy disclosures and link to the applicable terms and privacy policy."
+msgstr "يستخدم WordPress مفتاح الخادم لمصادقة كل طلب يرسله إلى Google. لا يصل المفتاح إلى متصفح العميل. تظهر الإشارة إلى Google Maps بوصفها مصدر البيانات في قائمة الاقتراحات. وضّح عمليات نقل البيانات هذه في إشعار الخصوصية لمتجرك وأضف روابط إلى الشروط وسياسة الخصوصية السارية."
+
+#. Found in description paragraph.
+msgid "This plugin uses Google Places API (New) to suggest and complete addresses. Requests start only after a store administrator saves a key and enables WooCommerce address autocomplete. They can occur before a shopper places an order."
+msgstr "تستخدم الإضافة Google Places API (New) لاقتراح العناوين وإكمالها. لا يبدأ إرسال الطلبات إلا بعد أن يحفظ مسؤول المتجر مفتاحًا ويفعّل الإكمال التلقائي للعناوين في WooCommerce. قد يحدث ذلك قبل أن يؤكد العميل طلب الشراء."
+
+#. Found in description paragraph.
+msgid "WooCommerce 10.3 or later provides the suggestion list and saves the address with the order. WordPress manages translations for the directory version through language packs. You need a Google Cloud project with billing and Places API (New) enabled. Google bills your project directly for usage."
+msgstr "يعرض WooCommerce بدءًا من الإصدار 10.3 قائمة الاقتراحات ويحفظ العنوان مع الطلب. يدير WordPress ترجمات إصدار دليل الإضافات عبر حزم اللغات. تحتاج إلى مشروع على Google Cloud مع تفعيل الفوترة وواجهة Places API (New). تفرض Google رسوم الاستخدام على مشروعك مباشرةً."
+
+#. Found in description paragraph.
+msgid "ten-address-suggest adds Google Places suggestions to the address fields in the WooCommerce Checkout block and classic checkout. Shoppers can choose a match, keep a previously entered apartment or unit, edit the suggested address or finish typing it by hand. If a lookup fails, they can continue with manual entry."
+msgstr "تضيف ten-address-suggest اقتراحات Google Places إلى حقول العنوان في مكوّن إتمام الطلب وفي صفحة إتمام الطلب التقليدية في WooCommerce. يمكن للعميل اختيار عنوان والاحتفاظ برقم الشقة أو الوحدة الذي أدخله سابقًا وتعديل العنوان المقترح أو إكماله يدويًا. إذا تعذّر البحث، يمكنه مواصلة الكتابة يدويًا."
+
+#. Found in description list item.
+msgid "<a href=\"https://policies.google.com/privacy\">Google privacy policy</a>"
+msgstr "<a href=\"https://policies.google.com/privacy\">سياسة خصوصية Google</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://cloud.google.com/terms/maps-platform/eea\">Google Maps Platform EEA terms</a>"
+msgstr "<a href=\"https://cloud.google.com/terms/maps-platform/eea\">شروط Google Maps Platform للمنطقة الاقتصادية الأوروبية</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://cloud.google.com/maps-platform/terms\">Google Maps Platform terms</a>"
+msgstr "<a href=\"https://cloud.google.com/maps-platform/terms\">شروط Google Maps Platform</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://developers.google.com/maps/documentation/places/web-service/policies\">Places policies and attribution</a>"
+msgstr "<a href=\"https://developers.google.com/maps/documentation/places/web-service/policies\">سياسات Places ومتطلبات الإشارة إلى المصدر</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://developers.google.com/maps/documentation/places/web-service/overview\">Places API (New)</a>"
+msgstr "<a href=\"https://developers.google.com/maps/documentation/places/web-service/overview\">نظرة عامة على Places API (New)</a>"
+
+#. Found in description list item.
+msgid "When the shopper selects a suggestion, WordPress sends the place ID, language and the same token to Google Place Details (New) to request address components."
+msgstr "عندما يختار العميل اقتراحًا، يرسل WordPress معرّف المكان واللغة ورمز الجلسة نفسه إلى Google Place Details (New) للحصول على مكوّنات العنوان."
+
+#. Found in description list item.
+msgid "When the shopper types at least three characters in a supported address field, WordPress sends the address fragment, selected country, language and a temporary session token to Google Autocomplete (New) for matching suggestions."
+msgstr "عندما يكتب العميل ثلاثة أحرف على الأقل في حقل عنوان مدعوم، يرسل WordPress الجزء المكتوب من العنوان والبلد المحدد واللغة ورمز جلسة مؤقتًا إلى Google Autocomplete (New) للحصول على اقتراحات مطابقة."
+
+#. Found in description header.
+msgid "Credits and license"
+msgstr "المساهمون والترخيص"
+
+#. Found in description header.
+msgid "External services"
+msgstr "الخدمات الخارجية"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Initial testing release with the checkout provider, server-side Google requests, settings page and French translation."
+msgstr "أول إصدار تجريبي يتضمن مزوّد العناوين عند إتمام الطلب وإرسال الطلبات إلى Google من الخادم وصفحة الإعدادات والترجمة الفرنسية."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Preserve manually entered billing and shipping details when an address selection fails or becomes outdated. This prevents a JavaScript error in the Checkout block and keeps classic checkout fields editable."
+msgstr "تُحفظ بيانات الفوترة والشحن المُدخلة يدويًا إذا تعذّر اختيار العنوان أو لم يعد الاختيار ساريًا. يمنع ذلك حدوث خطأ JavaScript في مكوّن إتمام الطلب ويُبقي حقول صفحة إتمام الطلب التقليدية قابلة للتعديل."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Use WordPress language packs for the directory version and update the service disclosures and source notices."
+msgstr "يستخدم إصدار الدليل حزم لغات WordPress. حُدّثت الإفصاحات عن الخدمات الخارجية والإشعارات الخاصة بالشفرة المصدرية."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Validate the connecting IP address and count equivalent IPv6 addresses together. Prepare the rate limit table identifier in both database writes."
+msgstr "يُتحقق من عنوان IP للاتصال وتُحتسب عناوين IPv6 المتكافئة ضمن عدّاد واحد. يُمرَّر معرّف جدول حدود معدل الطلبات كمعامل في عمليتَي الكتابة في قاعدة البيانات."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Validate the entire Google Places key before saving it. Invalid input leaves the existing key unchanged."
+msgstr "يُتحقق من مفتاح Google Places بالكامل قبل حفظه. إذا كانت القيمة غير صالحة، يبقى المفتاح الحالي دون تغيير."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Stores updating from 0.1.2 keep their saved settings and checkout behavior. Compatibility testing now covers WooCommerce 11.4."
+msgstr "تحتفظ المتاجر التي تحدّث الإضافة من الإصدار 0.1.2 بإعداداتها المحفوظة وبطريقة إتمام الطلب. تشمل اختبارات التوافق الآن WooCommerce 11.4."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "First stable release for WordPress.org. Shoppers can choose a billing or shipping address from Google Places suggestions in the WooCommerce Checkout block and classic checkout."
+msgstr "أول إصدار مستقر على WordPress.org. يمكن للعملاء اختيار عنوان الفوترة أو الشحن من اقتراحات Google Places في مكوّن إتمام الطلب وفي صفحة إتمام الطلب التقليدية في WooCommerce."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Add 25 more locales to the plugin and readme translation sources. WordPress.org uses language packs."
+msgstr "إضافة ترجمات الإضافة وملف التعريف لـ 25 إعدادًا محليًا إضافيًا إلى ملفات المصدر. يستخدم WordPress.org حزم اللغات."

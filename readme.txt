@@ -14,7 +14,7 @@ Suggest billing and shipping addresses at WooCommerce checkout with your own Goo
 
 ten-address-suggest adds Google Places suggestions to the address fields in the WooCommerce Checkout block and classic checkout. Shoppers can choose a match, keep a previously entered apartment or unit, edit the suggested address or finish typing it by hand. If a lookup fails, they can continue with manual entry.
 
-WooCommerce 10.3 or later provides the suggestion list and saves the address with the order. The plugin includes English and French (fr_FR) messages. You need a Google Cloud project with billing and Places API (New) enabled. Google bills your project directly for usage.
+WooCommerce 10.3 or later provides the suggestion list and saves the address with the order. The GitHub installer includes English and translations for 26 locales. You need a Google Cloud project with billing and Places API (New) enabled. Google bills your project directly for usage.
 
 == Installation ==
 

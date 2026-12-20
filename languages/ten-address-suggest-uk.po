@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Original translations for ten-address-suggest. Native-speaker review pending.
+# Terminology reference (WooPayments contributors): https://translate.wordpress.org/projects/wp-plugins/woocommerce-payments/stable/uk/default/
+# Admin labels (WooCommerce 11.4.1 contributors): https://translate.wordpress.org/projects/wp-plugins/woocommerce/stable/uk/default/
+msgid ""
+msgstr ""
+"Project-Id-Version: ten-address-suggest 1.0.0\n"
+"POT-Creation-Date: 2026-12-12 00:00+0100\n"
+"PO-Revision-Date: 2026-12-20 20:24+0000\n"
+"Last-Translator: Codex (AI-assisted translation)\n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: ten-address-suggest\n"
+
+#: ten-address-suggest.php:4
+msgid "Google Places address suggestions for the WooCommerce checkout."
+msgstr "Пропонує варіанти адрес із Google Places під час оформлення замовлення у WooCommerce."
+
+#: ten-address-suggest.php:43
+msgid "ten-address-suggest requires WooCommerce 10.3 or later."
+msgstr "Для роботи ten-address-suggest потрібен WooCommerce версії 10.3 або новішої."
+
+#: includes/places.php:7
+msgid "Enter the address manually."
+msgstr "Введіть адресу вручну."
+
+#: includes/settings.php:7
+msgid "Address suggestions"
+msgstr "Підказки адрес"
+
+#: includes/settings.php:16
+msgid "Checkout address suggestions"
+msgstr "Підказки адрес під час оформлення замовлення"
+
+#: includes/settings.php:17
+msgid "Enable Places API (New) on your own Google Cloud project with billing enabled. Google bills your project directly. Restrict the key to this API and, when available, your server’s fixed outbound IP."
+msgstr "Увімкніть Places API (New) у власному проєкті Google Cloud і переконайтеся, що для нього налаштовано оплату. Google стягує плату за використання API безпосередньо з платіжного облікового запису проєкту. Обмежте використання ключа цим API. Якщо сервер має постійну IP-адресу для вихідних з’єднань, дозвольте використання ключа лише з цієї адреси."
+
+#: includes/settings.php:18
+msgid "Google Places server API key"
+msgstr "Серверний ключ API для Google Places"
+
+#: includes/settings.php:21
+msgid "A key is saved. Leave the field empty to keep it, or enter a replacement."
+msgstr "Ключ уже збережено. Залиште поле порожнім, щоб зберегти поточний ключ, або введіть новий, щоб замінити його."
+
+#: includes/settings.php:22
+msgid "Remove the saved key"
+msgstr "Видалити збережений ключ"
+
+#: includes/settings.php:24
+msgid "After saving, enable address autocomplete under WooCommerce → Settings → General. While shoppers type, the store sends the address fragment and country to Google. Disclose this use in your store policies."
+msgstr "Збережіть зміни й увімкніть параметр «Автозаповнення адреси» у розділі WooCommerce → Налаштування → Загальне. Поки покупець вводить адресу, магазин надсилає в Google уже введену частину адреси та країну. Зазначте в правилах магазину, як використовуються ці дані."
+
+#: includes/settings.php:48
+msgid "The key contains unexpected characters or has an invalid length."
+msgstr "Ключ містить неприпустимі символи або має неправильну довжину."

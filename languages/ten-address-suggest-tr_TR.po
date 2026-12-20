@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Original translations for ten-address-suggest. Native-speaker review pending.
+# Terminology reference (WooPayments contributors): https://translate.wordpress.org/projects/wp-plugins/woocommerce-payments/stable/tr/default/
+# Admin labels (WooCommerce 11.4.1 contributors): https://translate.wordpress.org/projects/wp-plugins/woocommerce/stable/tr/default/
+msgid ""
+msgstr ""
+"Project-Id-Version: ten-address-suggest 1.0.0\n"
+"POT-Creation-Date: 2026-12-12 00:00+0100\n"
+"PO-Revision-Date: 2026-12-20 20:24+0000\n"
+"Last-Translator: Codex (AI-assisted translation)\n"
+"Language-Team: Turkish\n"
+"Language: tr_TR\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: ten-address-suggest\n"
+
+#: ten-address-suggest.php:4
+msgid "Google Places address suggestions for the WooCommerce checkout."
+msgstr "WooCommerce ödeme sayfasında Google Places ile adres önerileri sunar."
+
+#: ten-address-suggest.php:43
+msgid "ten-address-suggest requires WooCommerce 10.3 or later."
+msgstr "ten-address-suggest için WooCommerce 10.3 veya daha yeni bir sürüm gerekir."
+
+#: includes/places.php:7
+msgid "Enter the address manually."
+msgstr "Adresi elle girin."
+
+#: includes/settings.php:7
+msgid "Address suggestions"
+msgstr "Adres önerileri"
+
+#: includes/settings.php:16
+msgid "Checkout address suggestions"
+msgstr "Ödeme sayfasında adres önerileri"
+
+#: includes/settings.php:17
+msgid "Enable Places API (New) on your own Google Cloud project with billing enabled. Google bills your project directly. Restrict the key to this API and, when available, your server’s fixed outbound IP."
+msgstr "Kendi Google Cloud projenizde Places API (New) hizmetini etkinleştirin ve faturalandırmanın açık olduğundan emin olun. Google, kullanım ücretini doğrudan projenize yansıtır. Anahtarı yalnızca bu API ile kullanılacak şekilde kısıtlayın. Sunucunuzun sabit bir çıkış IP adresi varsa anahtarı bu IP adresiyle de sınırlandırın."
+
+#: includes/settings.php:18
+msgid "Google Places server API key"
+msgstr "Google Places için sunucu API anahtarı"
+
+#: includes/settings.php:21
+msgid "A key is saved. Leave the field empty to keep it, or enter a replacement."
+msgstr "Kayıtlı bir anahtar var. Mevcut anahtarı korumak için alanı boş bırakın veya değiştirmek için yeni bir anahtar girin."
+
+#: includes/settings.php:22
+msgid "Remove the saved key"
+msgstr "Kayıtlı anahtarı kaldır"
+
+#: includes/settings.php:24
+msgid "After saving, enable address autocomplete under WooCommerce → Settings → General. While shoppers type, the store sends the address fragment and country to Google. Disclose this use in your store policies."
+msgstr "Değişiklikleri kaydettikten sonra WooCommerce → Ayarlar → Genel bölümünde “Adres otomatik tamamlandı” başlığı altındaki “Tahmini adres aramasını etkinleştir” seçeneğini işaretleyin. Müşteri yazarken mağaza, adresin girilen kısmını ve ülkeyi Google’a gönderir. Bu verilerin nasıl kullanıldığını mağazanızın politikalarında açıklayın."
+
+#: includes/settings.php:48
+msgid "The key contains unexpected characters or has an invalid length."
+msgstr "Anahtar beklenmeyen karakterler içeriyor veya uzunluğu geçersiz."

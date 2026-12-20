@@ -97,7 +97,8 @@ def check_messages():
     quoted = json.dumps(description[1], ensure_ascii=False)
     extracted += f'\nmsgid {quoted}\nmsgstr ""\n'.encode()
     command("msgcmp", "--use-untranslated", POT, "-", data=extracted)
-    command("msgcmp", PO, POT)
+    for po in package.CATALOGS:
+        command("msgcmp", "--no-fuzzy-matching", po, POT)
 
 
 def messages(mo, main):
@@ -156,9 +157,10 @@ def version_edits(old, version, changes):
             require(archive in text, f"Missing installer link in {name}")
             text = text.replace(archive, package.installer_name(version))
         edits[name] = text.encode()
-    for name in (PO, POT):
+    for name in (*package.CATALOGS, POT):
         update(name, [(f"Project-Id-Version: {SLUG} {old}\\n", f"Project-Id-Version: {SLUG} {version}\\n")])
-    edits[MO] = compile_catalog(edits[PO])
+    for po in package.CATALOGS:
+        edits[po[:-2] + "mo"] = compile_catalog(edits[po])
     return edits
 
 
@@ -191,7 +193,7 @@ def release_notes(version, changes, github, wordpress):
     lines += ["", f"[GitHub ZIP]({WEB}/releases/download/{tag}/{archive}) · "
               f"[SHA-256]({WEB}/releases/download/{tag}/{archive}.sha256) · "
               f"[Installation]({WEB}/blob/{tag}/docs/installation.md) · [Source]({WEB}/tree/{tag})", "",
-              "The GitHub ZIP includes French translations. WordPress.org serves language packs "
+              "The GitHub ZIP includes translations for 26 locales. WordPress.org serves language packs "
               "and repackages the plugin from SVN. The public ZIP can have a different checksum.", "",
               "| Installer | Bytes | SHA-256 |", "| --- | ---: | --- |"]
     for name, data in [("GitHub", github), ("WordPress.org deployment", wordpress)]:
@@ -253,7 +255,8 @@ def prepare(version, changes, existing=False):
     notes = read(path) if existing else release_notes(version, changes, *archives)
     generated = {path: notes, **{f"dist/{k}": data for k, data in github.items()}}
     if existing:
-        require(compile_catalog(read(PO)) == read(MO), "French MO differs from the PO.")
+        for po in package.CATALOGS:
+            require(compile_catalog(read(po)) == read(po[:-2] + "mo"), f"Compiled catalog differs: {po}")
         for name, value in generated.items():
             require(read(name) == value, f"Committed artifact differs: {name}")
     else:

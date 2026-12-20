@@ -1,0 +1,156 @@
+# Translation of Plugins - ten-address-suggest - Stable Readme (latest release) in Czech
+# This file is distributed under the same license as the Plugins - ten-address-suggest - Stable Readme (latest release) package.
+# Local translation for review. Source text from the WordPress.org 1.0.1 readme.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-12-20 21:10+0000\n"
+"Last-Translator: Codex (AI-assisted translation)\n"
+"Language-Team: Czech\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n >= 2 && n <= 4) ? 1 : 2);\n"
+"Language: cs_CZ\n"
+"Project-Id-Version: Plugins - ten-address-suggest - Stable Readme (latest release)\n"
+
+#. Short description.
+#, gp-priority: high
+msgid "Suggest billing and shipping addresses at WooCommerce checkout with your own Google Places API key."
+msgstr "Nabízejte v pokladně WooCommerce návrhy fakturačních a doručovacích adres pomocí vlastního klíče API pro Google Places."
+
+#. Plugin name.
+#, gp-priority: high
+msgid "ten-address-suggest"
+msgstr "ten-address-suggest"
+
+#. Found in faq paragraph.
+msgid "Clear Address autocomplete in WooCommerce &gt; Settings &gt; General to disable suggestions across the store. To stop only this provider, remove the saved key under Address suggestions or deactivate the plugin."
+msgstr "Chcete-li vypnout návrhy v celém obchodě, zrušte v části WooCommerce &gt; Nastavení &gt; Obecné zaškrtnutí možnosti „Automatické doplnění adresy“. Chcete-li vypnout pouze tohoto poskytovatele, odstraňte uložený klíč v části „Návrhy adres“ nebo deaktivujte plugin."
+
+#. Found in faq paragraph.
+msgid "No. If WooPayments is active, this plugin suppresses its address provider while a key is saved and address autocomplete is enabled. Your payment settings stay unchanged."
+msgstr "Ne. Pokud je WooPayments aktivní, tento plugin vypne jeho poskytovatele adres, dokud je uložený klíč a zapnuté automatické doplňování adres. Nastavení plateb se nezmění."
+
+#. Found in faq header.
+msgid "How do I turn off suggestions?"
+msgstr "Jak vypnu návrhy?"
+
+#. Found in faq header.
+msgid "Is WooPayments required?"
+msgstr "Je WooPayments nutný?"
+
+#. Found in installation list item.
+msgid "On an HTTPS test checkout, select a country and type at least three characters of a street address. Check the billing and shipping addresses on a test order."
+msgstr "Otevřete pokladnu testovacího webu přes HTTPS. Vyberte zemi a zadejte alespoň tři znaky adresy ulice. Vytvořte zkušební objednávku a zkontrolujte fakturační a doručovací adresu."
+
+#. Found in installation list item.
+msgid "Open WooCommerce &gt; Settings &gt; General, turn on Address autocomplete and save. Select ten-address-suggest if the preferred provider selector appears."
+msgstr "Přejděte do části WooCommerce &gt; Nastavení &gt; Obecné, zapněte možnost „Automatické doplnění adresy“ a uložte změny. Pokud se zobrazí výběr preferovaného poskytovatele, zvolte ten-address-suggest."
+
+#. Found in installation list item.
+msgid "Save the key under WooCommerce &gt; Settings &gt; Address suggestions. Review the external service disclosure below before enabling suggestions."
+msgstr "Uložte klíč v části WooCommerce &gt; Nastavení &gt; Návrhy adres. Před zapnutím návrhů si níže přečtěte oddíl „Externí služby“."
+
+#. Found in installation list item.
+msgid "Enable Places API (New) in your Google Cloud project. Restrict a server key to that API and, where possible, to your server's fixed outbound IP addresses."
+msgstr "V projektu Google Cloud aktivujte Places API (New). Omezte serverový klíč na toto API a pokud možno i na pevné IP adresy serveru pro odchozí připojení."
+
+#. Found in installation list item.
+msgid "Install and activate WooCommerce 10.3 or later, then install and activate ten-address-suggest."
+msgstr "Nainstalujte a aktivujte WooCommerce 10.3 nebo novější. Potom nainstalujte a aktivujte ten-address-suggest."
+
+#. Found in description paragraph.
+msgid "The WooPayments address provider by Automattic was the architectural reference for this independent implementation of the WooCommerce provider interface. Original project materials are licensed under GPL-3.0-or-later. The installer includes the readable sources, LICENSE and licenses/NOTICE.md. <a href=\"https://github.com/julme/ten-address-suggest/tree/v1.0.1\">Version 1.0.1 source</a>"
+msgstr "Předlohou pro tuto nezávislou implementaci rozhraní WooCommerce pro poskytovatele adres byl poskytovatel adres WooPayments od společnosti Automattic. Původní materiály projektu jsou k dispozici pod licencí GPL-3.0-or-later. Instalační balíček obsahuje čitelný zdrojový kód a soubory LICENSE a licenses/NOTICE.md. <a href=\"https://github.com/julme/ten-address-suggest/tree/v1.0.1\">Zdrojový kód verze 1.0.1</a>"
+
+#. Found in description paragraph.
+msgid "WordPress authenticates each request to Google with the server key. The key stays out of the shopper's browser. The suggestion list includes Google Maps attribution. Explain these transfers in your store's privacy disclosures and link to the applicable terms and privacy policy."
+msgstr "WordPress používá serverový klíč k ověření každého požadavku odeslaného společnosti Google. Klíč se nikdy nedostane do prohlížeče zákazníka. V seznamu návrhů je jako zdroj uvedena služba Google Maps. Popište tyto přenosy údajů v zásadách ochrany osobních údajů obchodu a přidejte odkazy na příslušné podmínky a zásady ochrany soukromí."
+
+#. Found in description paragraph.
+msgid "This plugin uses Google Places API (New) to suggest and complete addresses. Requests start only after a store administrator saves a key and enables WooCommerce address autocomplete. They can occur before a shopper places an order."
+msgstr "Plugin používá Google Places API (New) k navrhování a doplňování adres. Požadavky se začnou odesílat až poté, co správce obchodu uloží klíč a zapne automatické doplňování adres ve WooCommerce. K odeslání může dojít ještě před vytvořením objednávky."
+
+#. Found in description paragraph.
+msgid "WooCommerce 10.3 or later provides the suggestion list and saves the address with the order. WordPress manages translations for the directory version through language packs. You need a Google Cloud project with billing and Places API (New) enabled. Google bills your project directly for usage."
+msgstr "WooCommerce od verze 10.3 zobrazuje seznam návrhů a ukládá adresu spolu s objednávkou. Překlady verze z adresáře pluginů spravuje WordPress pomocí jazykových balíčků. Potřebujete projekt Google Cloud se zapnutou fakturací a aktivním Places API (New). Google účtuje poplatky za využití přímo vašemu projektu."
+
+#. Found in description paragraph.
+msgid "ten-address-suggest adds Google Places suggestions to the address fields in the WooCommerce Checkout block and classic checkout. Shoppers can choose a match, keep a previously entered apartment or unit, edit the suggested address or finish typing it by hand. If a lookup fails, they can continue with manual entry."
+msgstr "ten-address-suggest přidává návrhy z Google Places do adresních polí v bloku Pokladna i v klasické pokladně WooCommerce. Zákazník může vybrat adresu, ponechat již zadané číslo bytu či jednotky, upravit návrh nebo adresu dopsat ručně. Pokud vyhledávání selže, může pokračovat v ručním zadávání."
+
+#. Found in description list item.
+msgid "<a href=\"https://policies.google.com/privacy\">Google privacy policy</a>"
+msgstr "<a href=\"https://policies.google.com/privacy\">Zásady ochrany soukromí společnosti Google</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://cloud.google.com/terms/maps-platform/eea\">Google Maps Platform EEA terms</a>"
+msgstr "<a href=\"https://cloud.google.com/terms/maps-platform/eea\">Podmínky Google Maps Platform pro Evropský hospodářský prostor</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://cloud.google.com/maps-platform/terms\">Google Maps Platform terms</a>"
+msgstr "<a href=\"https://cloud.google.com/maps-platform/terms\">Podmínky Google Maps Platform</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://developers.google.com/maps/documentation/places/web-service/policies\">Places policies and attribution</a>"
+msgstr "<a href=\"https://developers.google.com/maps/documentation/places/web-service/policies\">Zásady a požadavky na uvedení zdroje pro Places</a>"
+
+#. Found in description list item.
+msgid "<a href=\"https://developers.google.com/maps/documentation/places/web-service/overview\">Places API (New)</a>"
+msgstr "<a href=\"https://developers.google.com/maps/documentation/places/web-service/overview\">Přehled Places API (New)</a>"
+
+#. Found in description list item.
+msgid "When the shopper selects a suggestion, WordPress sends the place ID, language and the same token to Google Place Details (New) to request address components."
+msgstr "Když zákazník vybere návrh, WordPress odešle identifikátor místa, jazyk a stejný token službě Google Place Details (New), aby získal jednotlivé části adresy."
+
+#. Found in description list item.
+msgid "When the shopper types at least three characters in a supported address field, WordPress sends the address fragment, selected country, language and a temporary session token to Google Autocomplete (New) for matching suggestions."
+msgstr "Jakmile zákazník zadá do podporovaného adresního pole alespoň tři znaky, WordPress odešle zadanou část adresy, vybranou zemi, jazyk a dočasný token relace službě Google Autocomplete (New), aby získal odpovídající návrhy."
+
+#. Found in description header.
+msgid "Credits and license"
+msgstr "Poděkování a licence"
+
+#. Found in description header.
+msgid "External services"
+msgstr "Externí služby"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Initial testing release with the checkout provider, server-side Google requests, settings page and French translation."
+msgstr "První testovací verze s poskytovatelem adres v pokladně, požadavky na Google ze serveru, stránkou nastavení a francouzským překladem."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Preserve manually entered billing and shipping details when an address selection fails or becomes outdated. This prevents a JavaScript error in the Checkout block and keeps classic checkout fields editable."
+msgstr "Ručně zadané fakturační a doručovací údaje se zachovají, pokud výběr adresy selže nebo přestane být aktuální. Tím se zabrání chybě JavaScriptu v bloku Pokladna a pole v klasické pokladně zůstanou upravitelná."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Use WordPress language packs for the directory version and update the service disclosures and source notices."
+msgstr "Verze v adresáři pluginů používá jazykové balíčky WordPressu. Byly aktualizovány informace o externích službách a poznámky ke zdrojovému kódu."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Validate the connecting IP address and count equivalent IPv6 addresses together. Prepare the rate limit table identifier in both database writes."
+msgstr "Ověřuje se IP adresa připojení a rovnocenné adresy IPv6 se počítají společně. Identifikátor tabulky pro omezení počtu požadavků se při obou zápisech do databáze předává jako parametr."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Validate the entire Google Places key before saving it. Invalid input leaves the existing key unchanged."
+msgstr "Před uložením se ověřuje celý klíč Google Places. Pokud je zadaná hodnota neplatná, původní klíč zůstane beze změny."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Stores updating from 0.1.2 keep their saved settings and checkout behavior. Compatibility testing now covers WooCommerce 11.4."
+msgstr "Po aktualizaci z verze 0.1.2 zůstane zachováno uložené nastavení i chování pokladny. Testy kompatibility nově zahrnují WooCommerce 11.4."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "First stable release for WordPress.org. Shoppers can choose a billing or shipping address from Google Places suggestions in the WooCommerce Checkout block and classic checkout."
+msgstr "První stabilní verze pro WordPress.org. V bloku Pokladna i v klasické pokladně WooCommerce mohou zákazníci vybírat fakturační nebo doručovací adresu z návrhů Google Places."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Add 25 more locales to the plugin and readme translation sources. WordPress.org uses language packs."
+msgstr "Zdrojové soubory překladů pluginu a souboru readme nyní zahrnují dalších 25 jazykových variant. WordPress.org používá jazykové balíčky."

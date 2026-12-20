@@ -7,7 +7,7 @@ Start on a test store with an HTTPS checkout. Version 1.0.0 requires WordPress 6
 Activate WooCommerce first. Choose one installation method.
 
 - **WordPress.org** — When the listing is available, go to **Plugins → Add Plugin**, search for **ten-address-suggest** by Julien Menichini, then install and activate it. WordPress manages translations through language packs.
-- **GitHub** — Download [ten-address-suggest-1.0.0.zip](../dist/ten-address-suggest-1.0.0.zip?raw=1) and check its [SHA-256 checksum](../dist/ten-address-suggest-1.0.0.zip.sha256). In **Plugins → Add Plugin → Upload Plugin**, choose the ZIP and click **Install Now**. Activate it or confirm the update if an earlier version is installed. The GitHub ZIP includes French translations.
+- **GitHub** — Download [ten-address-suggest-1.0.0.zip](../dist/ten-address-suggest-1.0.0.zip?raw=1) and check its [SHA-256 checksum](../dist/ten-address-suggest-1.0.0.zip.sha256). In **Plugins → Add Plugin → Upload Plugin**, choose the ZIP and click **Install Now**. Activate it or confirm the update if an earlier version is installed. The GitHub ZIP includes translations for 26 locales.
 
 In the plugins list, confirm that **ten-address-suggest** is active at version **1.0.0**. [WordPress plugin installation](https://wordpress.org/documentation/article/manage-plugins/)
 

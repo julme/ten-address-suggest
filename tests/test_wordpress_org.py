@@ -89,9 +89,11 @@ class ReleaseTests(unittest.TestCase):
         directory = wp.tested_files(self.candidate, VERSION, self.digest)
         self.assertEqual(github_zip.with_suffix(".zip.sha256").read_text(),
                          f"{sha256(github_bytes).hexdigest()}  {github_zip.name}\n")
-        self.assertEqual(set(github) - set(directory), {
-            f"languages/{wp.SLUG}-fr_FR.mo", f"languages/{wp.SLUG}-fr_FR.po", f"languages/{wp.SLUG}.pot",
-        })
+        expected = {f"languages/{wp.SLUG}-{locale}.{ext}"
+                    for locale in package.LOCALES for ext in ("mo", "po")}
+        self.assertEqual(len(expected), 52)
+        self.assertEqual(set(github) - set(directory), expected | {f"languages/{wp.SLUG}.pot"})
+        self.assertFalse(any(name.startswith("docs/") for name in github))
         self.assertFalse(any(name.startswith("languages/") for name in directory))
         for files in (github, directory):
             self.assertFalse(any(name.startswith(".wordpress-org/") or name.endswith(".png") for name in files))

@@ -6,7 +6,7 @@ The [deployment workflow](../.github/workflows/wordpress-org.yml) is included in
 
 Use the [local release command](../tools/release.py) from the GitHub checkout. The command needs Python 3.9+, Git with `archive --mtime` and GNU gettext (`msgfmt`, `msgcmp` and `xgettext`). Publication and online verification also use the authenticated GitHub CLI. It does not install software or need local SVN credentials.
 
-The examples use a hypothetical `1.0.1`. Supply the intended stable version and the approved public change description in English. Repeat `--change` for additional bullets. The same text appears in the plugin changelog and GitHub release notes.
+The examples use `1.0.1` for illustration. Supply the intended stable version and the approved public change description in English. Repeat `--change` for additional bullets. The same text appears in the plugin changelog and GitHub release notes.
 
 ### Preview offline
 
@@ -16,7 +16,7 @@ python3 -B tools/release.py 1.0.1 --change "Improve address entry during checkou
 
 The default mode prints both SHA-256 values, release paths and French strings to review. It builds in memory and leaves the checkout untouched. Add `--output ../review-1.0.1` to save two ZIPs, two checksums and draft notes in a **new folder outside Git**. Preview files are independent of publication. Editing them does not change a future release.
 
-Start from the reviewed plugin sources committed locally on `main`, with the current version still in the files and the previous stable tag available locally. Keep the compatibility headers accurate. The tool checks the PHP translation calls against the POT and compares the French PO with the template. Update missing translations before packaging. It compares compiled strings and plugin metadata with the previous tag, ignoring version-only catalog changes. Review any listed changes on [Translate WordPress](https://translate.wordpress.org/projects/wp-plugins/ten-address-suggest/stable/fr/default/). The command does not submit translations, translate the directory readme, contact reviewers or run a live store.
+Start from the reviewed plugin sources committed locally on `main`, with the current version still in the files and the previous stable tag available locally. Keep the compatibility headers accurate. The tool checks the PHP translation calls against the POT and compares every plugin PO with the template. Update missing translations before packaging. It compares compiled strings and plugin metadata with the previous tag, ignoring version-only catalog changes. Review any listed changes on [Translate WordPress](https://translate.wordpress.org/projects/wp-plugins/ten-address-suggest/stable/fr/default/). The command does not submit translations, translate the directory readme, contact reviewers or run a live store.
 
 ### Publish with manual review
 
@@ -26,7 +26,7 @@ Start from the reviewed plugin sources committed locally on `main`, with the cur
 python3 -B tools/release.py 1.0.1 --change "Improve address entry during checkout." --publish --track
 ```
 
-1. The command checks the repository, version, previous tag, SVN tags and GitHub environment policy. It updates the version, release links, changelog, catalog headers, compiled French catalog, installation guide, notice and release notes. The GitHub installer and checksum go into `dist/`. It commits only these release paths and checks both packages against a fresh build of that commit.
+1. The command checks the repository, version, previous tag, SVN tags and GitHub environment policy. It updates the version, release links, changelog, catalog headers, compiled plugin catalogs, installation guide, notice and release notes. The GitHub installer and checksum go into `dist/`. It commits only these release paths and checks both packages against a fresh build of that commit.
 2. It pushes `main` without force, waits for its checks, pushes the annotated tag and waits for tag checks. Both runs must match the release commit and the GitHub installer digests. It then publishes the stable GitHub release with the translated ZIP and checksum. GitHub starts the separate WordPress.org workflow.
 3. **Manual step for `julme`.** The command prints a run link when it sees the pending deployment and verifies the WordPress.org installer digests. Open **Review deployments**, select **wordpress-org**, then **Approve and deploy**. The command can read reviews and cannot grant approval. Only the protected workflow writes to SVN.
 4. The command waits for successful deployment and directory jobs, checks the approval record and verifies the public GitHub assets, both SVN trees, icons, directory API, English and French listings and both WordPress.org downloads. It compares the contents of the repackaged ZIP to the tested files.
@@ -52,7 +52,7 @@ python3 -B tools/package.py build/github
 python3 -B tools/package.py build/wordpress-org --wordpress-org
 ```
 
-- GitHub builds `ten-address-suggest-X.Y.Z.zip` with the French PO and MO files, the POT template and the local language path.
+- GitHub builds `ten-address-suggest-X.Y.Z.zip` with the 26 pairs of plugin PO and MO files, the POT template and the local language path.
 - WordPress.org builds `ten-address-suggest-X.Y.Z-wordpress-org.zip` with the same text domain and seven files. It omits `languages/`, the `Domain Path` header and the WordPress 6.7 fallback for bundled catalogs. The readme and license notice describe language packs. If the expected translation-related passages change, review the edits in [the packager](../tools/package.py) before releasing.
 
 Version `1.0.0` was the first [stable WordPress.org release](https://wordpress.org/plugins/ten-address-suggest/). Its [release notes](releases/v1.0.0.md) include the installer checksums and reproduction steps. The pre-release tag `v0.1.2` predates the split builds and icon deployment. The WordPress.org review covered the translation-free 0.1.2 archive (SHA-256 `517e7bba75bfd7005c4fc17ab95d3b6b5f3fd22875083304d9bc809a2670c48c`). Check the stable build separately before publication.

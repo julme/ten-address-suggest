@@ -24,10 +24,15 @@ WORDPRESS_ORG_FILES = (
     "readme.txt",
     "ten-address-suggest.php",
 )
-FILES = WORDPRESS_ORG_FILES + (
-    "languages/ten-address-suggest-fr_FR.mo",
-    "languages/ten-address-suggest-fr_FR.po",
-    "languages/ten-address-suggest.pot",
+# Only these plugin catalogs belong in the GitHub installer.
+LOCALES = (
+    "ar", "cs_CZ", "da_DK", "de_DE", "de_DE_formal", "es_CL", "es_CO", "es_EC",
+    "es_ES", "es_MX", "es_VE", "fa_IR", "fr_FR", "gl_ES", "it_IT", "ja", "ko_KR",
+    "lo", "nl_BE", "nl_NL", "nl_NL_formal", "ru_RU", "sr_RS", "sv_SE", "tr_TR", "uk",
+)
+CATALOGS = tuple(f"languages/{SLUG}-{locale}.po" for locale in LOCALES)
+FILES = WORDPRESS_ORG_FILES + (f"languages/{SLUG}.pot",) + tuple(
+    name for po in CATALOGS for name in (po, po[:-2] + "mo")
 )
 
 # Only the WordPress.org installer uses language packs exclusively. Keep these
@@ -45,7 +50,7 @@ WORDPRESS_ORG_EDITS = {
     ),
     "readme.txt": (
         (
-            b"The plugin includes English and French (fr_FR) messages.",
+            b"The GitHub installer includes English and translations for 26 locales.",
             b"WordPress manages translations for the directory version through language packs.",
         ),
         (
@@ -55,13 +60,13 @@ WORDPRESS_ORG_EDITS = {
     ),
     "licenses/NOTICE.md": (
         (
-            b"The installer contains the readable PHP and JavaScript sources and the French catalog source.",
+            b"The installer contains the readable PHP and JavaScript sources and the translation sources for all bundled locales.",
             b"This WordPress.org package includes the readable PHP and JavaScript sources and uses WordPress language packs. "
             b"It omits the bundled translation files and their local loading path.",
         ),
         (
             b"tag also includes the tests and packaging instructions.",
-            b"tag includes the French translation, tests and packaging instructions for the GitHub installer.",
+            b"tag includes the translations, tests and packaging instructions for the GitHub installer.",
         ),
     ),
 }
