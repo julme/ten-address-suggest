@@ -4,7 +4,7 @@ Tags: checkout, address, autocomplete, woocommerce
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -51,9 +51,12 @@ WordPress authenticates each request to Google with the server key. The key stay
 
 = Credits and license =
 
-The WooPayments address provider by Automattic was the architectural reference for this independent implementation of the WooCommerce provider interface. Original project materials are licensed under GPL-3.0-or-later. The installer includes the readable sources, LICENSE and licenses/NOTICE.md. [Version 1.0.0 source](https://github.com/julme/ten-address-suggest/tree/v1.0.0)
+The WooPayments address provider by Automattic was the architectural reference for this independent implementation of the WooCommerce provider interface. Original project materials are licensed under GPL-3.0-or-later. The installer includes the readable sources, LICENSE and licenses/NOTICE.md. [Version 1.0.1 source](https://github.com/julme/ten-address-suggest/tree/v1.0.1)
 
 == Changelog ==
+
+= 1.0.1 =
+* Add 25 more locales to the plugin and readme translation sources. WordPress.org uses language packs.
 
 = 1.0.0 =
 * First stable release for WordPress.org. Shoppers can choose a billing or shipping address from Google Places suggestions in the WooCommerce Checkout block and classic checkout.

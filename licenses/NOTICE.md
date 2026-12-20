@@ -2,7 +2,7 @@
 
 ## ten-address-suggest
 
-The original PHP, JavaScript, translations, tests, maintenance script and documentation in this project are licensed under the GNU General Public License, version 3 or any later version (`GPL-3.0-or-later`). The installer contains the readable PHP and JavaScript sources and the translation sources for all bundled locales. The v1.0.0 tag also includes the tests and packaging instructions. [License text](../LICENSE) · [Version 1.0.0 source](https://github.com/julme/ten-address-suggest/tree/v1.0.0) · [Updated 0.1.0 installer source](https://github.com/julme/ten-address-suggest/tree/8904337f9062b8505f427906d22f0386937206f2)
+The original PHP, JavaScript, translations, tests, maintenance script and documentation in this project are licensed under the GNU General Public License, version 3 or any later version (`GPL-3.0-or-later`). The installer contains the readable PHP and JavaScript sources and the translation sources for all bundled locales. The v1.0.1 tag also includes the tests and packaging instructions. [License text](../LICENSE) · [Version 1.0.1 source](https://github.com/julme/ten-address-suggest/tree/v1.0.1) · [Updated 0.1.0 installer source](https://github.com/julme/ten-address-suggest/tree/8904337f9062b8505f427906d22f0386937206f2)
 
 ## WooPayments
 

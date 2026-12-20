@@ -4,7 +4,7 @@ Google Places address suggestions for WooCommerce billing and shipping, using th
 
 A shopper chooses a country and types the first few characters of a street address. WooCommerce shows matching places in its checkout. Selecting one fills the street, city, postcode and applicable state or province. The shopper can keep an apartment or unit they already entered, edit the result, or type the address by hand.
 
-**Version 1.0.0** · [Release notes](docs/releases/v1.0.0.md)
+**Version 1.0.1** · [Release notes](docs/releases/v1.0.1.md)
 
 The WordPress.org build uses WordPress language packs. The GitHub ZIP includes translations for 26 locales. Both builds use the same WooCommerce settings.
 
@@ -12,7 +12,7 @@ The WordPress.org build uses WordPress language packs. The GitHub ZIP includes t
 
 The declared minimums are WordPress 6.7, WooCommerce 10.3 and PHP 7.4. Use an HTTPS checkout and a Google Cloud project with billing and Places API (New) enabled.
 
-1. Download the [installer](dist/ten-address-suggest-1.0.0.zip?raw=1). In WordPress, open **Plugins → Add Plugin → Upload Plugin**, install the ZIP and activate the extension. [SHA-256 checksum](dist/ten-address-suggest-1.0.0.zip.sha256)
+1. Download the [installer](dist/ten-address-suggest-1.0.1.zip?raw=1). In WordPress, open **Plugins → Add Plugin → Upload Plugin**, install the ZIP and activate the extension. [SHA-256 checksum](dist/ten-address-suggest-1.0.1.zip.sha256)
 2. Save your restricted Google server key under **WooCommerce → Settings → Address suggestions**.
 3. Under **WooCommerce → Settings → General**, turn on **Address autocomplete** and save. If the preferred provider selector appears, choose **ten-address-suggest**.
 
@@ -30,7 +30,7 @@ python3 -B tests/test_release.py -v
 python3 tools/package.py build
 ```
 
-By default the packager reads the GitHub distribution files, including `licenses/NOTICE.md`, from `HEAD`, compares them with the working tree and writes a versioned WordPress ZIP and its SHA-256 file. Use `--tag v1.0.0` to require this version. Commit changes to the distribution files before packaging. Use a fresh output directory for a different build of the same version. The compressed 0.1.0 author update has its own [reproduction instructions](docs/releases/v0.1.0.md#recreate-the-installer).
+By default the packager reads the GitHub distribution files, including `licenses/NOTICE.md`, from `HEAD`, compares them with the working tree and writes a versioned WordPress ZIP and its SHA-256 file. Use `--tag v1.0.1` to require this version. Commit changes to the distribution files before packaging. Use a fresh output directory for a different build of the same version. The compressed 0.1.0 author update has its own [reproduction instructions](docs/releases/v0.1.0.md#recreate-the-installer).
 
 **Check and package** runs on pull requests, pushes to `main`, `v*` tags and manual runs. It checks PHP and JavaScript, checks the plugin and readme catalogs and builds one candidate. Four disposable jobs install the candidate on WordPress 6.7.12 with WooCommerce 10.3.0 and on current stable WordPress and WooCommerce, each with WooPayments absent and active. Every job verifies the ZIP checksum and the upstream plugin digests.
 
@@ -59,4 +59,4 @@ The extension implements its own PHP provider, Google REST client and JavaScript
 
 Original project code, translations, tests and documentation are licensed under **GPL-3.0-or-later**. Google Maps Platform terms apply to the external service and its content. [GNU GPL](LICENSE) · [Google Maps Platform terms](https://cloud.google.com/maps-platform/terms)
 
-The repository includes the readable PHP and JavaScript shipped in the installer, the gettext translation sources, standalone tests and instructions for verifying the ZIP. [Tests](tests/) · [Package instructions](docs/releases/v1.0.0.md#recreate-the-installer)
+The repository includes the readable PHP and JavaScript shipped in the installer, the gettext translation sources, standalone tests and instructions for verifying the ZIP. [Tests](tests/) · [Package instructions](docs/releases/v1.0.1.md#recreate-the-installer)

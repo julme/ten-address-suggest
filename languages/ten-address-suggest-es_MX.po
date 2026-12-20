@@ -4,7 +4,7 @@
 # Admin labels (WooCommerce 11.4.1 contributors): https://translate.wordpress.org/projects/wp-plugins/woocommerce/stable/es-mx/default/
 msgid ""
 msgstr ""
-"Project-Id-Version: ten-address-suggest 1.0.0\n"
+"Project-Id-Version: ten-address-suggest 1.0.1\n"
 "POT-Creation-Date: 2026-12-12 00:00+0100\n"
 "PO-Revision-Date: 2026-12-20 20:24+0000\n"
 "Last-Translator: Codex (AI-assisted translation)\n"

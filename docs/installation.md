@@ -1,15 +1,15 @@
 # Installing ten-address-suggest
 
-Start on a test store with an HTTPS checkout. Version 1.0.0 requires WordPress 6.7+, WooCommerce 10.3+ and PHP 7.4+. You will need access to install WordPress plugins, manage WooCommerce settings and configure the Google Cloud project that will pay for lookups. [Version notes](releases/v1.0.0.md)
+Start on a test store with an HTTPS checkout. Version 1.0.1 requires WordPress 6.7+, WooCommerce 10.3+ and PHP 7.4+. You will need access to install WordPress plugins, manage WooCommerce settings and configure the Google Cloud project that will pay for lookups. [Version notes](releases/v1.0.1.md)
 
 ## 1. Install the plugin
 
 Activate WooCommerce first. Choose one installation method.
 
 - **WordPress.org** — When the listing is available, go to **Plugins → Add Plugin**, search for **ten-address-suggest** by Julien Menichini, then install and activate it. WordPress manages translations through language packs.
-- **GitHub** — Download [ten-address-suggest-1.0.0.zip](../dist/ten-address-suggest-1.0.0.zip?raw=1) and check its [SHA-256 checksum](../dist/ten-address-suggest-1.0.0.zip.sha256). In **Plugins → Add Plugin → Upload Plugin**, choose the ZIP and click **Install Now**. Activate it or confirm the update if an earlier version is installed. The GitHub ZIP includes translations for 26 locales.
+- **GitHub** — Download [ten-address-suggest-1.0.1.zip](../dist/ten-address-suggest-1.0.1.zip?raw=1) and check its [SHA-256 checksum](../dist/ten-address-suggest-1.0.1.zip.sha256). In **Plugins → Add Plugin → Upload Plugin**, choose the ZIP and click **Install Now**. Activate it or confirm the update if an earlier version is installed. The GitHub ZIP includes translations for 26 locales.
 
-In the plugins list, confirm that **ten-address-suggest** is active at version **1.0.0**. [WordPress plugin installation](https://wordpress.org/documentation/article/manage-plugins/)
+In the plugins list, confirm that **ten-address-suggest** is active at version **1.0.1**. [WordPress plugin installation](https://wordpress.org/documentation/article/manage-plugins/)
 
 ## 2. Create the Google server key
 
